@@ -3,66 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STREETZ HOLDING - Nnewi</title>
+<title>STREETZ HOLDING</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#070707;color:#fff}
-header{padding:55px 20px;text-align:center;background:linear-gradient(135deg,#007a3d,#000)}
-h1{font-size:40px;margin:0}
-.btn{display:inline-block;background:#00e676;color:#000;padding:13px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin:6px}
-section{padding:32px 18px;max-width:1000px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#171717;padding:20px;border-radius:16px;border:1px solid #245c3a}
-.price{color:#00e676;font-weight:bold;font-size:21px}
-input,textarea{width:100%;padding:14px;border-radius:10px;border:0;margin:7px 0;box-sizing:border-box}
-button{background:#00e676;border:0;padding:13px 20px;border-radius:30px;font-weight:bold}
-.take{background:#171717;padding:16px;border-radius:14px;margin:12px 0}
-footer{text-align:center;padding:28px;color:#aaa}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#fff;text-align:center}
+header{padding:35px 15px;background:linear-gradient(135deg,#102a43,#0b1220)}
+h1{margin:0;font-size:38px;letter-spacing:2px}
+.gold{color:#f5c542}
+p{color:#dbe4f0;line-height:1.5}
+.btn{display:inline-block;margin:8px;padding:14px 22px;border-radius:30px;background:#25d366;color:#fff;text-decoration:none;font-weight:bold;border:0;font-size:16px}
+.btn2{background:#f5c542;color:#111}
+section{padding:25px 15px;max-width:650px;margin:auto}
+.card{background:#16233a;border-radius:16px;padding:20px;margin:15px 0;text-align:left}
+input,textarea{width:92%;padding:13px;margin:7px 0;border-radius:10px;border:0;font-size:16px}
+.vote{background:#243656;color:#fff;border:0;padding:9px 14px;border-radius:20px;margin-right:8px;font-size:15px}
+small{color:#aebdd2}
 </style>
 </head>
 <body>
 <header>
-<h1>STREETZ HOLDING</h1>
-<p>Viewing Center • Gaming Center • Sports Store</p>
-<p>📍 No. 6 Aku Street, before St Peters Junction, Nnewi, Anambra State</p>
-<a class="btn" href="#shop">Shop Now</a>
-<a class="btn" href="#banter">Hot Takes 🔥</a>
-<a class="btn" href="https://wa.me/2347048231288">WhatsApp Us</a>
+<h1>STREETZ <span class="gold">HOLDING</span></h1>
+<p>Football Viewing Center • Hot Football Takes • Banter HQ</p>
+<a class="btn" id="wa1" target="_blank">💬 WhatsApp Us</a>
+<a class="btn btn2" id="wa2" target="_blank">⚽ Ask Today's Fixtures</a>
 </header>
 
-<section id="shop">
-<h2>⚽ Sports Store - Order & We Deliver</h2>
-<div class="grid">
-<div class="card"><h3>Vintage Jerseys</h3><p>Classic club & country jerseys</p><p class="price">₦20,000</p><a class="btn" href="https://wa.me/2347048231288?text=Hello%20STREETZ%20HOLDING,%20I%20want%20vintage%20jersey">Order on WhatsApp</a></div>
-<div class="card"><h3>Football Boots</h3><p>Price depends on type & quality</p><p class="price">Chat for price</p><a class="btn" href="https://wa.me/2347048231288?text=Hello%20STREETZ%20HOLDING,%20I%20want%20football%20boot">Order on WhatsApp</a></div>
-<div class="card"><h3>Footballs & Everything Sports</h3><p>Price depends on type & quality</p><p class="price">Chat for price</p><a class="btn" href="https://wa.me/2347048231288?text=Hello%20STREETZ%20HOLDING,%20I%20need%20sports%20item">Order on WhatsApp</a></div>
-</div>
-</section>
-
 <section>
-<h2>🎮 Gaming Center - Per Game (15 Mins)</h2>
-<div class="grid">
-<div class="card"><h3>PS3</h3><p class="price">₦200</p></div>
-<div class="card"><h3>PS4</h3><p class="price">₦400</p></div>
-<div class="card"><h3>PS5</h3><p class="price">₦1,000</p></div>
-</div>
 <h2>📺 Viewing Center</h2>
-<div class="card"><p>Watch live football with correct street banter.</p><p>📍 No. 6 Aku Street, before St Peters Junction, Nnewi</p><a class="btn" href="https://wa.me/2347048231288?text=Hello,%20which%20match%20una%20dey%20show%20today?">Ask Today's Match</a></div>
-</section>
+<div class="card">
+<p><b>Address:</b> 23/25 NTA/Choba Rd, Mgbuoba, Port Harcourt</p>
+<p>Come watch live matches with correct banter, cold drinks and big screen vibes.</p>
+</div>
 
-<section id="banter">
 <h2>🔥 Hot Football Takes</h2>
-<p>Drop your take, make banter start.</p>
-<input id="name" placeholder="Your nickname">
-<textarea id="take" placeholder="Example: Arsenal no go win league this season..."></textarea>
-<button onclick="addTake()">Post My Take</button>
+<div class="card">
+<input id="name" placeholder="Your name">
+<textarea id="text" placeholder="Drop your hot take..."></textarea>
+<button class="btn" onclick="postTake()">Post Take 🔥</button>
+</div>
 <div id="takes"></div>
 </section>
 
-<footer>STREETZ HOLDING, Nnewi © 2026</footer>
+<footer><p><small>© STREETZ HOLDING</small></p></footer>
+
 <script>
-let takes=JSON.parse(localStorage.getItem('streetz_takes')||'[]');
-function show(){document.getElementById('takes').innerHTML=takes.map(t=>`<div class="take"><b>${t.name}</b><p>${t.text}</p>🔥 Agree &nbsp; 😂 Banter</div>`).join('')}
-function addTake(){let n=document.getElementById('name').value||'Anonymous';let x=document.getElementById('take').value;if(!x)return alert('Write your take first');takes.unshift({name:n,text:x});localStorage.setItem('streetz_takes',JSON.stringify(takes));document.getElementById('take').value='';show()}
+const WA="2347048231288";
+document.getElementById("wa1").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello STREETZ HOLDING, I wan ask something.");
+document.getElementById("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello STREETZ HOLDING, abeg send me today's fixtures.");
+
+let takes=JSON.parse(localStorage.getItem("streetz_takes")||"[]");
+function save(){localStorage.setItem("streetz_takes",JSON.stringify(takes))}
+function show(){
+document.getElementById("takes").innerHTML=takes.map((t,i)=>
+`<div class="card"><b>${t.name}</b><p>${t.text}</p>
+<button class="vote" onclick="vote(${i},'a')">🔥 Agree (${t.a||0})</button>
+<button class="vote" onclick="vote(${i},'b')">😂 Banter (${t.b||0})</button></div>`
+).join("")||"<p>No takes yet. Be first 🔥</p>";
+}
+function postTake(){
+let name=document.getElementById("name").value.trim();
+let text=document.getElementById("text").value.trim();
+if(!name||!text){alert("Put your name and your take");return}
+takes.unshift({name:name,text:text,a:0,b:0});
+save();show();
+document.getElementById("text").value="";
+}
+function vote(i,k){
+takes[i][k]=(takes[i][k]||0)+1;
+save();show();
+}
 show();
 </script>
 </body>
