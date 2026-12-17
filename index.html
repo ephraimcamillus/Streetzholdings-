@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STREETZ ENTERTAINMENT</title>
+<title>STREETZ ENTERTAINMENT</title><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#052e21">
+<link rel="icon" href="icon.svg">
 <style>
 body{margin:0;font-family:Arial,sans-serif;background:#052e21;color:#fff}
 header{text-align:center;padding:35px 15px 25px}
@@ -119,6 +121,20 @@ document.getElementById("text").value="";
 }
 function vote(i,k){takes[i][k]=(takes[i][k]||0)+1;save();show()}
 show();
+</script><script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  let btn = document.createElement("button");
+  btn.textContent = "📲 Install STREETZ App";
+  btn.style = "position:fixed;bottom:20px;right:20px;z-index:9999;background:#16a34a;color:white;border:0;padding:14px 18px;border-radius:30px;font-weight:bold";
+  btn.onclick = () => deferredPrompt.prompt();
+  document.body.appendChild(btn);
+});
 </script>
 </body>
 </html>
