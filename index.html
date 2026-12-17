@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STREETZ ENTERTAINMENT</title><link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREETZ ENTERTAINMENT</title>
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#052e21">
 <link rel="icon" href="icon.svg">
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#052e21;color:#fff}
-header{text-align:center;padding:35px 15px 25px}
-h1{margin:0;font-size:40px;color:#22c55e;letter-spacing:1px}
-.tag{font-size:20px;font-weight:bold;color:#fbbf24;margin:12px 0 5px}
-.slogan{font-size:17px;font-weight:bold;margin:8px 0 15px}
-.btn{display:inline-block;margin:6px;padding:13px 20px;border-radius:30px;text-decoration:none;font-weight:bold;color:#fff;background:#14532d;border:1px solid #22c55e}
-.gold{background:#f59e0b;color:#111;border:0}
-.matches{display:block;max-width:420px;margin:18px auto;padding:16px;background:#f59e0b;color:#111;border-radius:30px;text-decoration:none;font-size:24px;font-weight:900;letter-spacing:1px}
+body{margin:0;font-family:Arial;background:#052e21;color:#fff}
+header{text-align:center;padding:30px 15px 10px}
+h1{margin:0;font-size:36px;color:#22c55e}
+.tag{font-size:19px;font-weight:bold;color:#fbbf24;margin:10px 0 5px}
+.slogan{font-weight:bold;margin:8px 0}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:650px;margin:18px auto;padding:0 14px}
+.block{background:#0a3d2b;border:1px solid #22c55e;border-radius:18px;padding:26px 10px;text-align:center;text-decoration:none;color:#fff;font-weight:900;font-size:18px}
+.block span{display:block;font-size:34px;margin-bottom:8px}
+.center{grid-column:1/3;background:#f59e0b;color:#111;font-size:28px;padding:32px 10px}
 section{max-width:700px;margin:auto;padding:15px}
 .card{background:#0a3d2b;border-radius:18px;padding:22px;margin:18px 0}
-h2{margin-top:0}
-.price{color:#fbbf24;font-weight:bold;font-size:18px}
+.price{color:#fbbf24;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .product{background:#0a3d2b;border-radius:16px;overflow:hidden}
 .product img{width:100%;height:150px;object-fit:cover;display:block}
@@ -26,53 +26,57 @@ h2{margin-top:0}
 .product a{color:#fbbf24;font-weight:bold;text-decoration:none}
 .bigimg{width:100%;height:220px;object-fit:cover;border-radius:14px}
 input,textarea{width:92%;padding:14px;margin:7px 0;border-radius:12px;border:1px solid #166534;background:#052e21;color:#fff;font-size:16px}
-.post{background:#f59e0b;color:#111;border:0;padding:14px 22px;border-radius:30px;font-weight:bold;font-size:16px}
+.post{background:#f59e0b;color:#111;border:0;padding:14px 22px;border-radius:30px;font-weight:bold}
 .vote{background:#14532d;color:#fff;border:1px solid #22c55e;padding:9px 14px;border-radius:20px;margin-right:8px}
 .league{color:#4ade80;font-size:13px;font-weight:bold}
 .match{font-size:18px;font-weight:bold;margin:7px 0}
 footer{text-align:center;padding:35px 20px;color:#a7f3d0;line-height:1.8}
-@media(max-width:500px){h1{font-size:34px}}
-</style>
-</head>
-<body>
+</style></head><body>
+
 <header>
 <h1>STREETZ ENTERTAINMENT</h1>
 <p class="tag">BIGGEST SPORTS AND GAMING HUB</p>
 <p class="slogan">GET INNN LET'S DEAL AND VIBE TOGETHER HHUHHHHHH!!</p>
-<a class="matches" href="fixtures.html">⚽ MATCHES</a>
-<a class="btn gold" href="#store">🛒 Shop Now</a>
-<a class="btn" href="#takes">🔥 Hot Takes</a>
-<a class="btn" id="wa1" target="_blank">💬 WhatsApp</a>
-<br>
-<a class="btn gold" id="wa2" target="_blank">⚽ Ask Today's Fixtures</a>
 </header>
+
+<div class="blocks">
+<a class="block" href="#store"><span>🛒</span>SHOP NOW</a>
+<a class="block" href="#takes"><span>🔥</span>HOT TAKES</a>
+<a class="block center" href="fixtures.html"><span>⚽</span>MATCHES</a>
+<a class="block" target="_blank" href="https://wa.me/2347048231288"><span>💬</span>WHATSAPP / CONTACT</a>
+<a class="block" target="_blank" href="https://wa.me/2347048231288?text=Hello%20STREETZ%20ENTERTAINMENT%2C%20abeg%20send%20me%20today%27s%20fixtures"><span>📅</span>ASK TODAY'S FIXTURES</a>
+</div>
 
 <section>
 <h2>📅 Upcoming Fixtures</h2>
 <div id="fixtures">Loading fixtures...</div>
-<p style="text-align:center"><a class="btn gold" href="fixtures.html">See All Matches →</a></p>
 </section>
 
 <section id="store">
 <h2>🏪 Sports Store</h2>
-<div class="grid" id="products"></div>
+<div class="grid">
+<div class="product"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600"><div><b>Vintage Jerseys</b><p class="price">₦20,000</p><a target="_blank" href="https://wa.me/2347048231288?text=I%20wan%20buy%20Vintage%20Jerseys">Order on WhatsApp →</a></div></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600"><div><b>Jerseys</b><p class="price">Chat for price</p><a target="_blank" href="https://wa.me/2347048231288?text=I%20wan%20buy%20Jerseys">Order on WhatsApp →</a></div></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=600"><div><b>Tennis Ball, Board & Bat</b><p class="price">Chat for price</p><a target="_blank" href="https://wa.me/2347048231288?text=I%20wan%20buy%20Tennis%20items">Order on WhatsApp →</a></div></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600"><div><b>Javelin & Sports Items</b><p class="price">⚽🏀🎾🏓</p><a target="_blank" href="https://wa.me/2347048231288?text=I%20wan%20buy%20Sports%20Items">Order on WhatsApp →</a></div></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"><div><b>Gym Wears</b><p class="price">Chat for price</p><a target="_blank" href="https://wa.me/2347048231288?text=I%20wan%20buy%20Gym%20Wears">Order on WhatsApp →</a></div></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"><div><b>Sports Sneakers</b><p class="price">Chat for price</p><a target="_blank" href="https://wa.me/2347048231288?text=I%20wan%20buy%20Sports%20Sneakers">Order on WhatsApp →</a></div></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600"><div><b>Boxing & Fitness Items</b><p class="price">🥊 Chat for price</p><a target="_blank" href="https://wa.me/2347048231288?text=I%20wan%20buy%20Boxing%20Items">Order on WhatsApp →</a></div></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=600"><div><b>Trophies & Medals</b><p class="price">🏆🥇 Chat for price</p><a target="_blank" href="https://wa.me/2347048231288?text=I%20wan%20buy%20Trophies">Order on WhatsApp →</a></div></div>
+</div>
 </section>
 
 <section>
-<div class="card">
-<h2>🎮 Gaming Center</h2>
+<div class="card"><h2>🎮 Gaming Center</h2>
 <img class="bigimg" src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=900">
 <p>PS3 - <span class="price">₦200</span> per game</p>
 <p>PS4 - <span class="price">₦400</span> per game</p>
-<p>PS5 - <span class="price">₦1,000</span> per game</p>
-</div>
+<p>PS5 - <span class="price">₦1,000</span> per game</p></div>
 
-<div class="card">
-<h2>📺 Viewing Center</h2>
+<div class="card"><h2>📺 Viewing Center</h2>
 <img class="bigimg" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900">
 <p>Watch all live matches here with correct vibes! ⚽🔥</p>
-<p class="price">Entry: ₦200</p>
-</div>
+<p class="price">Entry: ₦200</p></div>
 </section>
 
 <section id="takes">
@@ -85,55 +89,43 @@ footer{text-align:center;padding:35px 20px;color:#a7f3d0;line-height:1.8}
 <div id="list"></div>
 </section>
 
-<footer>
-<b>STREETZ ENTERTAINMENT</b><br>
+<footer><b>STREETZ ENTERTAINMENT</b><br>
 📍 No 6 Aku Street, Nnewi, Anambra State<br>
-© STREETZ ENTERTAINMENT
-</footer>
+© STREETZ ENTERTAINMENT</footer>
 
 <script>
-const WA="2347048231288";
-document.getElementById("wa1").href="https://wa.me/"+WA;
-document.getElementById("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello STREETZ ENTERTAINMENT, abeg send me today's fixtures.");
-
-const leagues=[["eng.1","Premier League"],["esp.1","La Liga"],["uefa.champions","Champions League"],["ita.1","Serie A"],["ger.1","Bundesliga"]];
-async function loadFixtures(){
- let all=[];
- for(let [code,name] of leagues){
-  try{
-   let r=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard");
-   let d=await r.json();
-   (d.events||[]).forEach(e=>all.push({e,name}));
-  }catch(err){}
- }
- document.getElementById("fixtures").innerHTML=all.slice(0,6).map(({e,name})=>{
-  let c=e.competitions[0].competitors;
-  let h=c.find(x=>x.homeAway=="home"),a=c.find(x=>x.homeAway=="away");
-  let time=new Date(e.date).toLocaleString([], {weekday:"short",hour:"2-digit",minute:"2-digit"});
-  return `<div class="card"><div class="league">${name}</div><div class="match">${h.team.displayName} vs ${a.team.displayName}</div><div>${time}</div></div>`;
- }).join("")||"No fixtures now.";
-}
-loadFixtures();
-
-const products=[
-["Vintage Jerseys","₦20,000","https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600"],
-["Jerseys","Chat for price","https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600"],
-["Tennis Ball, Board & Bat","Chat for price","https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=600"],
-["Javelin & Sports Items","⚽🏀🏈⚾🥎🎾🏐🏸🏓","https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600"],
-["Gym Wears","Chat for price","https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"],
-["Sports Sneakers","Chat for price","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"],
-["Boxing & Fitness Items","🥊 Chat for price","https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600"],
-["Trophies & Medals","🏆🥇 Chat for price","https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=600"]
-];
-document.getElementById("products").innerHTML=products.map(p=>
-`<div class="product"><img src="${p[2]}"><div><b>${p[0]}</b><p class="price">${p[1]}</p><a target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello STREETZ ENTERTAINMENT, I wan buy '+p[0])}">Order on WhatsApp →</a></div></div>`
-).join("");
-
 let takes=JSON.parse(localStorage.getItem("streetz_takes")||"null")||[
 {name:"Camillus",text:"Man United go win league this season, no cap 🔥",a:0,b:0},
-{name:"Emeka",text:"Arsenal fans too dey talk, make una win trophy first 😂",a:0,b:0}
-];
+{name:"Emeka",text:"Arsenal fans too dey talk, make una win trophy first 😂",a:0,b:0}];
 function save(){localStorage.setItem("streetz_takes",JSON.stringify(takes))}
-function show(){
-document.getElementById("list").innerHTML=takes.map((t,i)=>
-`<div class="card">
+function show(){document.getElementById("list").innerHTML=takes.map(function(t,i){
+return '<div class="card"><b>'+t.name+'</b><p>'+t.text+'</p><button class="vote" onclick="vote('+i+',\'a\')">🔥 Agree ('+(t.a||0)+')</button><button class="vote" onclick="vote('+i+',\'b\')">😂 Banter ('+(t.b||0)+')</button></div>'}).join("")}
+function postTake(){let n=document.getElementById("name").value.trim(),x=document.getElementById("text").value.trim();if(!n||!x){alert("Put your name and your take");return}takes.unshift({name:n,text:x,a:0,b:0});save();show();document.getElementById("text").value=""}
+function vote(i,k){takes[i][k]=(takes[i][k]||0)+1;save();show()}
+show();
+</script>
+
+<script>
+const leagues=[["eng.1","Premier League"],["esp.1","La Liga"],["uefa.champions","Champions League"]];
+async function loadFixtures(){
+ let all=[];
+ for(let i=0;i<leagues.length;i++){
+  try{
+   let r=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+leagues[i][0]+"/scoreboard");
+   let d=await r.json();
+   (d.events||[]).forEach(function(e){all.push({e:e,name:leagues[i][1]})});
+  }catch(err){}
+ }
+ let html="";
+ all.slice(0,6).forEach(function(x){
+  let c=x.e.competitions[0].competitors;
+  let h=c[0],a=c[1];
+  let time=new Date(x.e.date).toLocaleString([], {weekday:"short",hour:"2-digit",minute:"2-digit"});
+  html+='<div class="card"><div class="league">'+x.name+'</div><div class="match">'+h.team.displayName+' vs '+a.team.displayName+'</div><div>'+time+'</div></div>';
+ });
+ document.getElementById("fixtures").innerHTML=html||"No fixtures now.";
+}
+loadFixtures();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
+</script>
+</body></html>
