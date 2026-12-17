@@ -1,0 +1,16 @@
+{
+  "name": "STREETZ ENTERTAINMENT",
+  "short_name": "STREETZ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#052e21",
+  "theme_color": "#052e21",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
