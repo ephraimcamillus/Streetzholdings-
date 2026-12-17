@@ -10,58 +10,72 @@ a{color:#4ade80;text-decoration:none;font-weight:bold}
 .card{background:#0a3d2c;margin:12px;padding:14px;border-radius:14px}
 .league{color:#4ade80;font-size:13px;font-weight:bold}
 .match{font-size:18px;font-weight:bold;margin:8px 0}
-.live{color:#ff4444;font-weight:bold}
+.live{color:#ff4444}
 input{width:45px;padding:8px;border-radius:8px;border:0;text-align:center}
-.comment{width:75%;text-align:left}
+.comment{width:72%;text-align:left}
 button{background:#16a34a;color:white;border:0;padding:9px 14px;border-radius:20px;font-weight:bold}
-.small{font-size:14px;opacity:.9;margin-top:8px}
+.small{font-size:14px;margin-top:8px}
 h2{margin:18px 12px 0}
 </style></head><body>
-<header><a href="index.html">← Back Home</a><h1>⚽ STREETZ Fixtures</h1><p id="date"></p></header>
+<header><a href="index.html">← Back Home</a><h1>⚽ STREETZ Fixtures</h1><p>Live • Upcoming • Results</p></header>
 <div id="app">Loading fixtures...</div>
 <script>
-const leagues=["Premier League","La Liga","Serie A","Bundesliga","Ligue 1","Champions League","Europa League","Turkish","Super Lig","Eredivisie","Saudi","J1 League","K League","AFC"];
-let today=new Date().toISOString().slice(0,10);
-document.getElementById("date").textContent=today;
-fetch("https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d="+today+"&s=Soccer")
-.then(r=>r.json()).then(data=>{
- let events=(data.events||[]).filter(e=>leagues.some(l=>(e.strLeague||"").includes(l)));
- if(!events.length){document.getElementById("app").innerHTML="<p style='padding:15px'>No big fixtures today. Check back later.</p>";return;}
- let live=events.filter(e=>e.strStatus && !["Not Started","Match Finished","FT",""].includes(e.strStatus));
- let upcoming=events.filter(e=>!live.includes(e) && e.intHomeScore==null);
- let finished=events.filter(e=>e.intHomeScore!=null && !live.includes(e));
- function show(title,list,isLive){
-   if(!list.length)return "";
-   let h="<h2>"+title+"</h2>";
-   list.forEach(e=>{
-     let score=e.intHomeScore==null?"vs":e.intHomeScore+" - "+e.intAwayScore;
-     let id=e.idEvent;
-     h+=`<div class="card"><div class="league">${e.strLeague} ${isLive?'<span class="live">🔴 LIVE '+e.strStatus+'</span>':''}</div>
-     <div class="match">${e.strHomeTeam} ${score} ${e.strAwayTeam}</div>
-     <div>${e.strTime||""}</div>`;
-     if(isLive){
-       h+=`<div class="small" id="c${id}">${localStorage.getItem("c"+id)||""}</div>
-       <input class="comment" id="ci${id}" placeholder="Comment on this match...">
-       <button onclick="comment('${id}')">Send</button>`;
-     }else if(e.intHomeScore==null){
-       h+=`<div class="small">Predict score:</div>
-       <input id="ph${id}" type="number" placeholder="0"> - <input id="pa${id}" type="number" placeholder="0">
-       <button onclick="predict('${id}')">Predict</button>
-       <div class="small" id="p${id}">${localStorage.getItem("p"+id)||""}</div>`;
-     }
-     h+="</div>";
-   });
-   return h;
+const leagues=[
+["eng.1","Premier League"],["esp.1","La Liga"],["ita.1","Serie A"],
+["ger.1","Bundesliga"],["fra.1","Ligue 1"],["uefa.champions","Champions League"],
+["uefa.europa","Europa League"],["tur.1","Turkish Super Lig"],["ned.1","Eredivisie"],
+["ksa.1","Saudi Pro League"],["jpn.1","J1 League"],["kor.1","K League 1"]
+];
+async function load(){
+ let all=[];
+ for(let [code,name] of leagues){
+  try{
+   let r=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard");
+   let d=await r.json();
+   (d.events||[]).forEach(e=>all.push({e,name}));
+  }catch(err){}
  }
- document.getElementById("app").innerHTML=show("🔴 LIVE NOW",live,true)+show("📅 Upcoming Matches",upcoming,false)+show("✅ Finished",finished,false);
-}).catch(()=>{document.getElementById("app").textContent="Network error, refresh."});
+ if(!all.length){document.getElementById("app").innerHTML="<p style='padding:15px'>No matches loaded. Refresh.</p>";return;}
+ let live=all.filter(x=>x.e.status.type.state=="in");
+ let upcoming=all.filter(x=>x.e.status.type.state=="pre");
+ let finished=all.filter(x=>x.e.status.type.state=="post");
+ function show(title,list){
+  if(!list.length)return "";
+  let h="<h2>"+title+"</h2>";
+  list.forEach(({e,name})=>{
+   let c=e.competitions[0].competitors;
+   let home=c.find(x=>x.homeAway=="home"), away=c.find(x=>x.homeAway=="away");
+   let state=e.status.type.state, id=e.id;
+   let score=state=="pre"?"vs":home.score+" - "+away.score;
+   let time=new Date(e.date).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+   h+=`<div class="card"><div class="league">${name} ${state=="in"?'<span class="live">LIVE '+e.status.displayClock+'</span>':""}</div>
+   <div class="match">${home.team.displayName} ${score} ${away.team.displayName}</div>
+   <div>${state=="pre"?"Kick-off: "+time:e.status.type.detail}</div>`;
+   if(state=="in"){
+    h+=`<div class="small" id="c${id}">${localStorage.getItem("c"+id)||""}</div>
+    <input class="comment" id="ci${id}" placeholder="Comment...">
+    <button onclick="comment('${id}')">Send</button>`;
+   }
+   if(state=="pre"){
+    h+=`<div class="small">Predict score:</div>
+    <input id="ph${id}" type="number" placeholder="0"> - <input id="pa${id}" type="number" placeholder="0">
+    <button onclick="predict('${id}')">Predict</button>
+    <div class="small" id="p${id}">${localStorage.getItem("p"+id)||""}</div>`;
+   }
+   h+="</div>";
+  });
+  return h;
+ }
+ document.getElementById("app").innerHTML=show("LIVE NOW",live)+show("Upcoming Matches",upcoming)+show("Finished",finished);
+}
 function predict(id){
  let v="Your prediction: "+document.getElementById("ph"+id).value+" - "+document.getElementById("pa"+id).value;
  localStorage.setItem("p"+id,v);document.getElementById("p"+id).textContent=v;
 }
 function comment(id){
- let box=document.getElementById("ci"+id); if(!box.value)return;
- let v=(localStorage.getItem("c"+id)||"")+"<br>💬 "+box.value;
- localStorage.setItem("c"+id,v);document.getElementById("c"+id).innerHTML=v;box.value="";
+ let b=document.getElementById("ci"+id);if(!b.value)return;
+ let v=(localStorage.getItem("c"+id)||"")+"<br>"+b.value;
+ localStorage.setItem("c"+id,v);document.getElementById("c"+id).innerHTML=v;b.value="";
 }
+load();setInterval(load,60000);
 </script></body></html>
