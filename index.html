@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STREETZ HOLDINGS</title>
+<title>STREETZ ENTERTAINMENT</title>
 <style>
 body{margin:0;font-family:Arial,sans-serif;background:#052e21;color:#fff}
 header{text-align:center;padding:35px 15px 25px}
 h1{margin:0;font-size:40px;color:#22c55e;letter-spacing:1px}
+.tag{font-size:20px;font-weight:bold;color:#fbbf24;margin:12px 0 5px}
+.slogan{font-size:17px;font-weight:bold;margin:8px 0 15px}
 .sub{font-size:18px;margin:12px 0}
 .addr{color:#d1fae5}
 .btn{display:inline-block;margin:6px;padding:13px 20px;border-radius:30px;text-decoration:none;font-weight:bold;color:#fff;background:#14532d;border:1px solid #22c55e}
@@ -21,16 +23,19 @@ h2{margin-top:0}
 .product img{width:100%;height:150px;object-fit:cover;display:block}
 .product div{padding:14px}
 .product a{color:#fbbf24;font-weight:bold;text-decoration:none}
+.bigimg{width:100%;height:220px;object-fit:cover;border-radius:14px}
 input,textarea{width:92%;padding:14px;margin:7px 0;border-radius:12px;border:1px solid #166534;background:#052e21;color:#fff;font-size:16px}
 .post{background:#f59e0b;color:#111;border:0;padding:14px 22px;border-radius:30px;font-weight:bold;font-size:16px}
 .vote{background:#14532d;color:#fff;border:1px solid #22c55e;padding:9px 14px;border-radius:20px;margin-right:8px}
 footer{text-align:center;padding:25px;color:#a7f3d0}
-@media(max-width:500px){h1{font-size:34px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){h1{font-size:34px}}
 </style>
 </head>
 <body>
 <header>
-<h1>STREETZ HOLDINGS</h1>
+<h1>STREETZ ENTERTAINMENT</h1>
+<p class="tag">BIGGEST SPORTS AND GAMING HUB</p>
+<p class="slogan">GET INNN LET'S DEAL AND VIBE TOGETHER HHUHHHHHH!!</p>
 <p class="sub">📺 Viewing Center • 🎮 Gaming • 🏪 Sports Store</p>
 <p class="addr">📍 No 6 Aku Street, Nnewi, Anambra State</p>
 <a class="btn gold" href="#store">🛒 Shop Now</a>
@@ -48,6 +53,7 @@ footer{text-align:center;padding:25px;color:#a7f3d0}
 <section>
 <div class="card">
 <h2>🎮 Gaming Center</h2>
+<img class="bigimg" src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=900">
 <p>PS3 - <span class="price">₦200</span> per game</p>
 <p>PS4 - <span class="price">₦400</span> per game</p>
 <p>PS5 - <span class="price">₦1,000</span> per game</p>
@@ -55,6 +61,7 @@ footer{text-align:center;padding:25px;color:#a7f3d0}
 
 <div class="card">
 <h2>📺 Viewing Center</h2>
+<img class="bigimg" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900">
 <p>Watch all live matches here with correct vibes! ⚽🔥</p>
 <p class="price">Entry: ₦200</p>
 </div>
@@ -70,12 +77,12 @@ footer{text-align:center;padding:25px;color:#a7f3d0}
 <div id="list"></div>
 </section>
 
-<footer>© STREETZ HOLDINGS • No 6 Aku Street, Nnewi</footer>
+<footer>© STREETZ ENTERTAINMENT • No 6 Aku Street, Nnewi</footer>
 
 <script>
 const WA="2347048231288";
 document.getElementById("wa1").href="https://wa.me/"+WA;
-document.getElementById("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello STREETZ HOLDINGS, abeg send me today's fixtures.");
+document.getElementById("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello STREETZ ENTERTAINMENT, abeg send me today's fixtures.");
 
 const products=[
 ["Vintage Jerseys","₦20,000","https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600"],
@@ -88,7 +95,7 @@ const products=[
 ["Trophies & Medals","🏆🥇 Chat for price","https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=600"]
 ];
 document.getElementById("products").innerHTML=products.map(p=>
-`<div class="product"><img src="${p[2]}"><div><b>${p[0]}</b><p class="price">${p[1]}</p><a target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello STREETZ HOLDINGS, I wan buy '+p[0])}">Order on WhatsApp →</a></div></div>`
+`<div class="product"><img src="${p[2]}"><div><b>${p[0]}</b><p class="price">${p[1]}</p><a target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello STREETZ ENTERTAINMENT, I wan buy '+p[0])}">Order on WhatsApp →</a></div></div>`
 ).join("");
 
 let takes=JSON.parse(localStorage.getItem("streetz_takes")||"null")||[
