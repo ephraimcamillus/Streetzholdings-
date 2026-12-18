@@ -113,3 +113,25 @@ const facts=[
 ["Japan national football team","TEAM","Japan beat Germany and Spain for same World Cup 2022."],
 ["South Korea national football team","TEAM","Korea reach World Cup semi-final 2002, best for Asia."],
 ["Uruguay national football team","TEAM
+];,"Uruguay win first ever World Cup in 1930."],
+];
+let list=document.getElementById("list");
+facts.sort(()=>Math.random()-0.5);
+facts.forEach(function(f,i){
+ let div=document.createElement("div");
+ div.className="card"; div.id="card"+i;
+ div.innerHTML='<img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400"><div><div class="tag">💡 '+f[1]+'</div><h2>'+f[0]+'</h2><p>Do you know? '+f[2]+'</p><p class="more">Loading full story...</p><div class="tap">Tap for full story 👇</div></div>';
+ div.onclick=function(){let m=div.querySelector(".more");m.style.display=m.style.display=="block"?"none":"block";};
+ list.appendChild(div);
+});
+facts.forEach(async function(f,i){
+ try{
+  let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(f[0]));
+  let d=await r.json();
+  let div=document.getElementById("card"+i);
+  if(d.thumbnail)div.querySelector("img").src=d.thumbnail.source;
+  if(d.extract)div.querySelector(".more").innerText=d.extract;
+ }catch(e){}
+});
+</script>
+</body></html>
