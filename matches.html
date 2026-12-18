@@ -36,4 +36,25 @@ async function loadAll(){list.innerHTML='Loading matches...';let h='';for(let ep
 async function loadLeague(ep){list.innerHTML='Loading...';try{list.innerHTML=render(await getLeague(ep),ep)||'No matches today.';window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}catch(e){list.innerHTML='Could not load.'}}
 q.oninput=()=>{let v=q.value.toLowerCase();document.querySelectorAll('.match').forEach(m=>m.style.display=m.textContent.toLowerCase().includes(v)?'flex':'none')};
 loadAll();setInterval(loadAll,60000);
-</script></body></html>
+</script></body></html><script>
+(function(){
+  const cards=document.querySelector('.cards');
+  const original=cards.innerHTML;
+  const team=(id,name)=>'<div class="card"><img src="https://a.espncdn.com/i/teamlogos/soccer/500/'+id+'.png"><p>'+name+'</p></div>';
+  const comp=(ep,icon,name)=>'<div class="card" onclick="loadLeague(\''+ep+'\')"><div style="font-size:48px">'+icon+'</div><p>'+name+'</p></div>';
+  const athlete=(icon,name,sub)=>'<div class="card"><div style="font-size:48px">'+icon+'</div><p>'+name+'<br><small style="color:#888">'+sub+'</small></p></div>';
+  document.querySelectorAll('.chip').forEach(chip=>{
+    chip.onclick=function(){
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+      chip.classList.add('on');
+      const t=chip.textContent.trim();
+      if(t==='All'||t==='For you') cards.innerHTML=original;
+      if(t==='Teams') cards.innerHTML=team(359,'Arsenal')+team(382,'Man City')+team(364,'Liverpool')+team(363,'Chelsea')+team(360,'Man United')+team(86,'Real Madrid')+team(83,'Barcelona')+team(132,'Bayern Munich');
+      if(t==='Competitions') cards.innerHTML=comp('soccer/eng.1','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Premier League')+comp('soccer/uefa.champions','⭐','Champions League')+comp('soccer/esp.1','🇪🇸','La Liga')+comp('soccer/ita.1','🇮🇹','Serie A')+comp('soccer/ger.1','🇩🇪','Bundesliga')+comp('soccer/fra.1','🇫🇷','Ligue 1')+comp('basketball/nba','🏀','NBA')+comp('mma/ufc','🥊','UFC');
+      if(t==='Athletes') cards.innerHTML=athlete('⚽','Haaland','Man City')+athlete('⚽','Mbappé','Real Madrid')+athlete('⚽','Salah','Liverpool')+athlete('⚽','Saka','Arsenal')+athlete('🏀','LeBron James','NBA')+athlete('🏀','Stephen Curry','NBA')+athlete('🎾','Alcaraz','Tennis')+athlete('🥊','UFC Stars','MMA');
+      if(t==='Popular') cards.innerHTML=original;
+      if(t.includes('Country')) loadLeague('soccer/nga.1');
+    };
+  });
+})();
+</script>
