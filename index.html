@@ -158,5 +158,14 @@ a,button{font-family:'Poppins',sans-serif!important;font-size:14px!important;fon
     if(bg.includes('0, 51')||bg.includes('0, 64')||bg.includes('3, 60')||bg.includes('0, 77')) d.style.background='#111';
   });
 })();
+</script><script>
+document.addEventListener('click',function(e){
+  const el=e.target.closest('a,button,div');
+  if(el && el.textContent.includes('MATCHES')){
+    e.preventDefault();
+    e.stopPropagation();
+    location.href='matches.html';
+  }
+},true);
 </script>
 </body></html>
