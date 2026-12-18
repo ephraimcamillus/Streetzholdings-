@@ -1,86 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Do You Know? - Streetzholdings</title>
 <style>
 body{background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;margin:0;padding:20px}
-h1{color:#f5c518;text-align:center}
-.sub{text-align:center;color:#aaa}
+h1{color:#f5c518;text-align:center;margin-bottom:4px}
+.sub{text-align:center;color:#aaa;margin-top:0}
 .card{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:16px;margin:14px 0;cursor:pointer}
+.top{display:flex;gap:14px;align-items:center}
+.pic{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #f5c518;flex-shrink:0;background:#333}
 .cat{color:#f5c518;font-size:12px;font-weight:bold;letter-spacing:1px}
-.title{font-size:18px;font-weight:bold;margin:8px 0}
-.story{display:none;color:#ddd;line-height:1.6}
-.tap{color:#888;font-size:13px}
+.title{font-size:17px;font-weight:bold;margin:6px 0;line-height:1.4}
+.story{display:none;color:#ddd;line-height:1.7;margin-top:14px}
+.tap{color:#888;font-size:13px;margin-top:10px}
 </style>
 </head>
 <body>
-<h1>💡 DO YOU KNOW?</h1>
-<p class="sub">Football facts wey go blow your mind. Tap any card.</p>
+<h1>DO YOU KNOW?</h1>
+<p class="sub">Remarkable football facts. Tap any card to read the full story.</p>
 <div id="list"></div>
 <script>
 const facts=[
-["Only one player score hat-trick for World Cup final","RECORD","Geoff Hurst for England vs West Germany 1966. Na only him don do am."],
-["Messi and Ronaldo no ever score for World Cup knockout before 2022","RECORD","Ronaldo still never score knockout goal. Messi break him own for 2022."],
-["Pele na only player win World Cup 3 times","LEGEND","1958, 1962, 1970 with Brazil."],
-["Fastest World Cup goal na 11 seconds","RECORD","Hakan Sukur for Turkey vs South Korea 2002."],
-["Brazil na only country play every World Cup","TEAM","Dem never miss one since 1930."],
-["Germany reach World Cup final 8 times","TEAM","More than any other country."],
-["Maradona Hand of God goal 1986","LEGEND","Him use hand score vs England, referee no see am."],
-["Zidane headbutt for 2006 final","LEGEND","Him headbutt Materazzi, collect red card for him last match."],
-["Ronaldo Nazario score 2 goals for 2002 final","LEGEND","After serious knee injury, him come back win World Cup."],
-["Klose na highest World Cup scorer","RECORD","16 goals, pass Ronaldo Nazario 15."],
-["Mbappe score hat-trick for 2022 final but still lose","RECORD","First hat-trick for final since 1966, Argentina win for penalties."],
-["Messi play 5 World Cups","LEGEND","2006 to 2022, finally win am for Qatar."],
-["Africa best World Cup na semi-final","TEAM","Morocco 2022 first African team reach semi."],
-["Nigeria first World Cup na 1994","SUPER EAGLES","Dem top group with Argentina, Bulgaria, Greece."],
-["Rashidi Yekini score Nigeria first World Cup goal","SUPER EAGLES","Vs Bulgaria 1994, him cry inside net."],
-["Nigeria win Olympic gold 1996","SUPER EAGLES","Beat Brazil semi, Argentina final. Dream Team."],
-["Kanu Nwankwo score 2 late goals vs Brazil 1996","SUPER EAGLES","Nigeria come from 3-1 down win 4-3."],
-["Jay-Jay Okocha so good dem name am twice","LEGEND","Na wetin fans dey sing."],
-["Cameroon beat Argentina for 1990 opener","AFRICA","9 men Cameroon shock Maradona Argentina 1-0."],
-["Roger Milla dance for corner flag 1990","AFRICA","38 years old, score 4 goals."],
-["Senegal beat France for 2002 opener","AFRICA","First World Cup, dem beat defending champions."],
-["Ghana nearly reach semi 2010","AFRICA","Suarez handball stop goal, Gyan miss penalty."],
-["Leicester win Premier League 5000-1 odds","CLUB","2016 biggest shock for football history."],
-["Arsenal Invincibles 2003-04","CLUB","49 games unbeaten, no lose whole season."],
-["Real Madrid win Champions League 15 times","CLUB","Far pass any other club."],
-["Cristiano Ronaldo na Champions League top scorer","RECORD","140 goals."],
-["Messi win Ballon dOr 8 times","RECORD","More than anybody."],
-["Haaland score 36 Premier League goals one season","RECORD","Break record for 2022-23."],
-["Salah score fastest Champions League hat-trick","RECORD","6 minutes 12 seconds vs Rangers 2022."],
-["Goalkeeper don score goal before","RECORD","Alisson Becker header for Liverpool 2021."],
-["Uruguay win first World Cup 1930","TEAM","Beat Argentina 4-2 for final for Montevideo."],
-["England win World Cup only once 1966","TEAM","For house, vs West Germany."],
-["Italy and Germany win World Cup 4 times each","TEAM","Only Brazil 5 pass dem."],
-["Spain win World Cup 2010 with tiki-taka","TEAM","Iniesta score winner vs Netherlands."],
-["France win 2018 with Mbappe 19 years old","TEAM","Second teenager score for final after Pele."],
-["VAR first World Cup na 2018","FACT","Russia 2018 na first time dem use am."],
-["World Cup trophy na solid gold","FACT","18 carat gold, weight 6.1kg."],
-["Football na most popular sport for world","FACT","Over 3.5 billion fans."],
-["First football match 1863 for England","FACT","Na there rules start."],
-["Pele score over 1000 goals","LEGEND","Official plus friendly matches."]
+["Pele is the only player to win the World Cup three times","LEGEND","Pele_by_John_Mathew_Smith.jpg","Pele won the World Cup with Brazil in 1958, 1962 and 1970. He was only 17 years old when he won his first title in Sweden, and he scored twice in the final against the host nation. Twelve years later in Mexico, he was part of a Brazil team that many people still regard as the greatest international side of all time. No other player in history has won the tournament three times."],
+["Lionel Messi finally won the World Cup in 2022","LEGEND","Lionel_Messi_WC2022.jpg","Messi played in five World Cups between 2006 and 2022. For many years, critics argued that he could not be considered the greatest player of all time without winning the tournament. In Qatar, at the age of 35, he led Argentina to victory and scored twice in a remarkable final against France. Argentina won on penalties, and Messi was named the best player of the tournament."],
+["Cristiano Ronaldo has scored more international goals than anyone else","RECORD","Cristiano_Ronaldo_2018.jpg","Ronaldo has scored well over 130 goals for Portugal, more than any other male player in international football. He has played in five World Cups and won the European Championship in 2016. Although he has never scored in the knockout stage of the World Cup, his consistency at the highest level for more than twenty years is extraordinary."],
+["Diego Maradona scored the Goal of the Century in 1986","LEGEND","Maradona-Mundial_86_con_la_copa.JPG","In the 1986 World Cup quarter-final against England, Maradona scored two of the most famous goals in football history within four minutes. The first was the controversial Hand of God goal. The second was a magnificent solo run from inside his own half, beating five England players before scoring. It was later voted the greatest World Cup goal of all time."],
+["Kylian Mbappe scored a hat-trick in the 2022 World Cup final","RECORD","Kylian_Mbappe_2018.jpg","Mbappe scored three goals for France against Argentina in the 2022 final, including two goals in less than two minutes late in the match. He was the first player to score a hat-trick in a World Cup final since Geoff Hurst in 1966. Despite his performance, France lost on penalties. He finished the tournament as the top scorer with eight goals."],
+["Geoff Hurst scored a hat-trick in the 1966 World Cup final","RECORD","Geoff_Hurst_1966.jpg","Hurst scored three goals as England beat West Germany 4-2 after extra time at Wembley. His second goal remains controversial because nobody has ever proved conclusively whether the ball crossed the line. He remains the only player to score a hat-trick in a World Cup final and finish on the winning team."],
+["Miroslav Klose is the highest scorer in World Cup history","RECORD","Miroslav_Klose_2014.jpg","Klose scored 16 World Cup goals for Germany across four tournaments between 2002 and 2014. He broke Ronaldo Nazario's record during Germany's famous 7-1 victory over Brazil in the 2014 semi-final. He retired after winning the World Cup in Brazil that year."],
+["Rashidi Yekini scored Nigeria's first World Cup goal","SUPER EAGLES","Rashidi_Yekini.jpg","Nigeria played at the World Cup for the first time in 1994 in the United States. Yekini scored the country's first goal in the tournament during a 3-0 victory over Bulgaria. His celebration, holding the net and crying with joy, became one of the most iconic images in Nigerian football history."],
+["Jay-Jay Okocha was so good that fans named him twice","LEGEND","Jay-Jay_Okocha.jpg","Okocha was famous for his skill, balance and creativity. Supporters sang that he was so good they had named him twice. He represented Nigeria at three World Cups and won Olympic gold in 1996. Ronaldinho, who played with him at Paris Saint-Germain, said that he learnt a great deal from watching Okocha in training."],
+["Nwankwo Kanu inspired Nigeria to Olympic gold in 1996","SUPER EAGLES","Nwankwo_Kanu.jpg","Nigeria were losing 3-1 to Brazil in the semi-final of the 1996 Olympics with only minutes remaining. Kanu scored twice, including a golden goal in extra time, to complete an astonishing comeback. Nigeria then beat Argentina in the final to become the first African country to win Olympic football gold."],
+["Roger Milla starred at the World Cup at the age of 38","AFRICA","Roger_Milla_1990.jpg","Milla had retired from international football before Cameroon persuaded him to return for the 1990 World Cup in Italy. He scored four goals and celebrated by dancing beside the corner flag. Cameroon became the first African team to reach the World Cup quarter-finals. Four years later, at the age of 42, Milla became the oldest scorer in World Cup history."],
+["Zinedine Zidane was sent off in his final match","LEGEND","Zinedine_Zidane_2006.jpg","Zidane captained France in the 2006 World Cup final against Italy and scored the opening goal with a penalty. In extra time, after an exchange with Marco Materazzi, he headbutted the Italian defender in the chest and was sent off. France lost on penalties, and the image of Zidane walking past the trophy became one of the most famous in sport."],
+["Ronaldo Nazario won the 2002 World Cup after serious injuries","LEGEND","Ronaldo_Nazario_2002.jpg","Ronaldo suffered two serious knee injuries that threatened his career. Many people doubted whether he would ever return to his best. At the 2002 World Cup, he scored eight goals, including both goals in the final against Germany. It remains one of the greatest comebacks in football history."],
+["Erling Haaland broke the Premier League scoring record","RECORD","Erling_Haaland_2023.jpg","Haaland scored 36 Premier League goals in the 2022-23 season, his first season in England with Manchester City. He broke the previous record of 34 goals in a 38-match season. City won the Premier League, the FA Cup and the Champions League that season, completing a historic treble."],
+["Mohamed Salah scored the fastest Champions League hat-trick","RECORD","Mohamed_Salah_2018.jpg","Salah scored three goals in six minutes and twelve seconds for Liverpool against Rangers in October 2022. It was the fastest hat-trick in Champions League history. He came on as a substitute and transformed a close match into a 7-1 victory."]
 ];
 facts.sort(function(){return Math.random()-0.5;});
 const list=document.getElementById("list");
 facts.forEach(function(f){
 const card=document.createElement("div");
 card.className="card";
+const top=document.createElement("div");
+top.className="top";
+const img=document.createElement("img");
+img.className="pic";
+img.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+f[2]+"?width=200";
+img.alt=f[0];
+img.onerror=function(){img.style.display="none";};
+const box=document.createElement("div");
 const cat=document.createElement("div");
 cat.className="cat";
 cat.textContent=f[1];
 const title=document.createElement("div");
 title.className="title";
 title.textContent=f[0];
+box.appendChild(cat);
+box.appendChild(title);
+top.appendChild(img);
+top.appendChild(box);
 const story=document.createElement("p");
 story.className="story";
-story.textContent=f[2];
+story.textContent=f[3];
 const tap=document.createElement("div");
 tap.className="tap";
-tap.textContent="Tap for full story";
-card.appendChild(cat);
-card.appendChild(title);
+tap.textContent="Tap to read the full story";
+card.appendChild(top);
 card.appendChild(story);
 card.appendChild(tap);
 card.onclick=function(){
