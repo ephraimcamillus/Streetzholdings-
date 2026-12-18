@@ -167,5 +167,30 @@ document.addEventListener('click',function(e){
     location.href='matches.html';
   }
 },true);
+</script><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{font-family:'Sora',sans-serif!important}
+body{background:#000!important;padding:10px 8px!important;margin:0!important}
+h1{font-family:'Montserrat',sans-serif!important;font-weight:900!important;font-size:34px!important;letter-spacing:1px!important;color:#fff!important;line-height:1.15!important}
+h2,h3{font-family:'Montserrat',sans-serif!important;font-weight:800!important;color:#fff!important}
+a,button{background:#000!important;color:#fff!important;font-family:'Montserrat',sans-serif!important;font-weight:800!important;font-size:15px!important;letter-spacing:1px!important;border:1px solid #2a2a2a!important;border-radius:30px 10px 30px 10px!important;padding:22px 8px!important;box-shadow:0 0 0 1px #000,0 8px 24px rgba(255,255,255,.06)!important}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('a,button,div').forEach(e=>{
+    const t=e.textContent.trim();
+    if(['SHOP NOW','HOT TAKES','MATCHES','DO YOU KNOW?','VIDEOS'].some(x=>t.includes(x)) && t.length<40){
+      e.style.background='#000';e.style.color='#fff';e.style.fontWeight='800';
+      e.style.border='1px solid #2a2a2a';e.style.borderRadius='30px 10px 30px 10px';
+    }
+    if(t.includes('Premier League') && t.includes('vs') && t.length<120){
+      e.style.background='#000';e.style.color='#fff';e.style.fontWeight='700';
+      e.style.border='1px solid #2a2a2a';e.style.borderRadius='30px 10px 30px 10px';
+      e.style.width='calc(100% - 4px)';e.style.margin='10px auto';e.style.padding='20px 18px';e.style.boxSizing='border-box';
+      e.querySelectorAll('*').forEach(c=>{c.style.color='#fff';c.style.fontWeight='700'});
+    }
+    if(t.includes('BIGGEST SPORTS')){e.style.color='#fff';e.style.fontWeight='800';e.style.letterSpacing='2px';e.style.fontSize='13px'}
+  });
+})();
 </script>
 </body></html>
