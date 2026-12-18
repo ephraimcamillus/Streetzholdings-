@@ -161,6 +161,49 @@ auth.onAuthStateChanged(user=>{
 });
 function gateSignUp(){auth.createUserWithEmailAndPassword(gateEmail.value,gatePassword.value).catch(e=>alert(e.message));}
 function gateLogin(){auth.signInWithEmailAndPassword(gateEmail.value,gatePassword.value).catch(e=>alert(e.message));}
+</script><div id="verifyBox" style="position:fixed;inset:0;z-index:100000;background:#000;color:#fff;display:none;align-items:center;justify-content:center;font-family:Arial;padding:20px">
+  <div style="width:100%;max-width:400px;background:#111;padding:25px;border-radius:16px;text-align:center">
+    <h2>Confirm your Gmail 📩</h2>
+    <p>We don send confirmation link go your email. Open your Gmail, click the link, then come back here.</p>
+    <p id="verifyEmail" style="color:#ffcc00"></p>
+    <button onclick="checkVerified()" style="width:100%;padding:12px;margin:6px 0;border:0;border-radius:8px;background:#ffcc00;font-weight:bold">I don click the link</button>
+    <button onclick="resendVerify()" style="width:100%;padding:12px;margin:6px 0;border:0;border-radius:8px">Resend link</button>
+    <button onclick="logout()" style="width:100%;padding:12px;margin:6px 0;border:0;border-radius:8px">Logout</button>
+  </div>
+</div>
+<script>
+let verifySent=false;
+auth.onAuthStateChanged(user=>{
+  const box=document.getElementById('verifyBox');
+  if(user && !user.emailVerified){
+    box.style.display='flex';
+    document.body.style.overflow='hidden';
+    document.getElementById('verifyEmail').innerText=user.email;
+    if(!verifySent){
+      verifySent=true;
+      user.sendEmailVerification().catch(e=>alert(e.message));
+    }
+  }else{
+    box.style.display='none';
+    if(user) document.body.style.overflow='auto';
+  }
+});
+function resendVerify(){
+  if(auth.currentUser) auth.currentUser.sendEmailVerification()
+    .then(()=>alert('Link don send again. Check inbox/spam.'))
+    .catch(e=>alert(e.message));
+}
+function checkVerified(){
+  auth.currentUser.reload().then(()=>{
+    if(auth.currentUser.emailVerified){
+      document.getElementById('verifyBox').style.display='none';
+      document.body.style.overflow='auto';
+      alert('Gmail confirmed ✅ Welcome to Streetz');
+    }else{
+      alert('E never confirm yet. Click link for your Gmail first.');
+    }
+  });
+}
 </script>
 </body>
 </html>
