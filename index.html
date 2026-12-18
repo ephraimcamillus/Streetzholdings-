@@ -127,5 +127,17 @@ async function loadFixtures(){
 }
 loadFixtures();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
+</script><script>
+(function(){
+  const els=[...document.querySelectorAll('a,button,div')].filter(e=>e.textContent.includes("ASK TODAY"));
+  els.sort((a,b)=>a.textContent.length-b.textContent.length);
+  const btn=els[0];
+  if(btn){
+    btn.innerHTML='🎬<br>VIDEOS';
+    btn.style.cursor='pointer';
+    if(btn.tagName==='A') btn.href='video.html';
+    btn.onclick=function(e){e.preventDefault();location.href='video.html';};
+  }
+})();
 </script>
 </body></html>
