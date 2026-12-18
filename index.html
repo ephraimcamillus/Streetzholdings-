@@ -241,5 +241,29 @@ a{box-sizing:border-box}
     }
   });
 })();
+          </script><script>
+(function(){
+  const fixes={
+    'BIGGEST SPORTS & FITNESS HUB':'THE HOME OF SPORTS AND FITNESS',
+    'Chat for price':'Price available on request',
+    'Order on WhatsApp →':'Order on WhatsApp',
+    'DO YOU KNOW?':'DID YOU KNOW?'
+  };
+  document.querySelectorAll('*').forEach(e=>{
+    if(e.children.length===0 && fixes[e.textContent.trim()]) e.textContent=fixes[e.textContent.trim()];
+  });
+})();
+          </script><script>
+(function(){
+  document.querySelectorAll('a').forEach(a=>{
+    if(a.href.includes('wa.me')||a.href.includes('whatsapp')){
+      let card=a.closest('div'), title='this item';
+      if(card){const h=card.querySelector('h1,h2,h3,h4,strong,b'); if(h) title=h.textContent.trim();}
+      const msg=`Hello, good day. Please, I would like to buy this item: ${title}. Kindly send me the price and delivery details. Thank you.`;
+      const num=(a.href.match(/wa\.me\/(\d+)/)||[])[1];
+      if(num) a.href=`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    }
+  });
+})();
           </script>
 </body></html>
