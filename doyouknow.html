@@ -142,6 +142,25 @@ db.collection('takes').orderBy('createdAt','desc').onSnapshot(snap=>{
   });
   document.getElementById('takes').innerHTML = html || '<p>No takes yet. Be first.</p>';
 });
-  </script>
+  </script><div id="gate" style="position:fixed;inset:0;z-index:99999;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Arial;padding:20px">
+  <div style="width:100%;max-width:400px;background:#111;padding:25px;border-radius:16px;text-align:center">
+    <h2>Streetz Entertainment</h2>
+    <p>Sign up or login to enter the app</p>
+    <input id="gateEmail" type="email" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box">
+    <input id="gatePassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box">
+    <button onclick="gateSignUp()" style="width:100%;padding:12px;margin:6px 0;border:0;border-radius:8px;background:#ffcc00;font-weight:bold">Sign Up</button>
+    <button onclick="gateLogin()" style="width:100%;padding:12px;margin:6px 0;border:0;border-radius:8px">Login</button>
+    <button onclick="googleLogin()" style="width:100%;padding:12px;margin:6px 0;border:0;border-radius:8px">Continue with Google</button>
+  </div>
+</div>
+<script>
+document.body.style.overflow='hidden';
+auth.onAuthStateChanged(user=>{
+  document.getElementById('gate').style.display=user?'none':'flex';
+  document.body.style.overflow=user?'auto':'hidden';
+});
+function gateSignUp(){auth.createUserWithEmailAndPassword(gateEmail.value,gatePassword.value).catch(e=>alert(e.message));}
+function gateLogin(){auth.signInWithEmailAndPassword(gateEmail.value,gatePassword.value).catch(e=>alert(e.message));}
+</script>
 </body>
 </html>
