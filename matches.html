@@ -135,4 +135,42 @@ loadAll();setInterval(loadAll,60000);
   });
   loadAll2();
 })();
-</script>
+</script><div id="shMatches" style="background:#000;color:#fff;padding:14px 8px;font-family:Sora,sans-serif">
+<h2 style="font-family:Montserrat,sans-serif;font-weight:900;margin:6px 4px">Matches</h2>
+<div id="shTabs" style="display:flex;gap:8px;margin:12px 0"></div>
+<div id="shLeagues" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px"></div>
+<div id="shList"></div>
+</div>
+<script>
+(function(){
+const data=[
+{league:'Premier League',status:'Upcoming',home:'Arsenal',away:'Chelsea',time:'Today'},
+{league:'Premier League',status:'Upcoming',home:'Liverpool',away:'Manchester City',time:'Today'},
+{league:'Premier League',status:'Live',home:'Manchester United',away:'Tottenham Hotspur',time:'LIVE',score:'1 - 1'},
+{league:'Champions League',status:'Upcoming',home:'Real Madrid',away:'Bayern Munich',time:'Upcoming'},
+{league:'Champions League',status:'Upcoming',home:'Paris Saint-Germain',away:'Barcelona',time:'Upcoming'},
+{league:'La Liga',status:'Upcoming',home:'Atlético Madrid',away:'Sevilla',time:'Upcoming'},
+{league:'Serie A',status:'Upcoming',home:'Inter',away:'AC Milan',time:'Upcoming'},
+{league:'Bundesliga',status:'Upcoming',home:'Borussia Dortmund',away:'RB Leipzig',time:'Upcoming'}
+];
+let tab='Trending',league='All';
+const tabs=['Trending','Live','Upcoming'],leagues=['All',...new Set(data.map(x=>x.league))];
+function btn(t,active,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;
+b.style.cssText=`background:${active?'#fff':'#000'};color:${active?'#000':'#fff'};border:1px solid #333;border-radius:25px;padding:10px 16px;font-weight:800;white-space:nowrap`;return b;}
+function render(){
+ const T=document.getElementById('shTabs'),L=document.getElementById('shLeagues'),list=document.getElementById('shList');
+ T.innerHTML='';L.innerHTML='';list.innerHTML='';
+ tabs.forEach(t=>T.appendChild(btn(t,t===tab,()=>{tab=t;render()})));
+ leagues.forEach(l=>L.appendChild(btn(l,l===league,()=>{league=l;render()})));
+ let rows=data.filter(x=>(league==='All'||x.league===league)&&(tab==='Trending'||x.status===tab));
+ if(!rows.length)list.innerHTML='<p style="padding:18px 6px;font-weight:700">No matches available in this section at the moment.</p>';
+ rows.forEach(x=>{const d=document.createElement('div');
+ d.style.cssText='background:#000;border:1px solid #2a2a2a;border-radius:30px 10px 30px 10px;padding:18px;margin:10px 0';
+ d.innerHTML=`<div style="font-size:12px;letter-spacing:1px;font-weight:800">${x.league.toUpperCase()} &nbsp;•&nbsp; ${x.time}</div>
+ <div style="font-size:17px;font-weight:800;margin-top:10px">${x.home} <span style="float:right">${x.score||''}</span></div>
+ <div style="font-size:17px;font-weight:800;margin-top:6px">${x.away}</div>`;list.appendChild(d);});
+}
+document.body.insertBefore(document.getElementById('shMatches'),document.body.children[1]||null);
+render();
+})();
+  </script>
