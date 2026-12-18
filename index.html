@@ -192,5 +192,31 @@ a,button{background:#000!important;color:#fff!important;font-family:'Montserrat'
     if(t.includes('BIGGEST SPORTS')){e.style.color='#fff';e.style.fontWeight='800';e.style.letterSpacing='2px';e.style.fontSize='13px'}
   });
 })();
-</script>
+</script><style>
+a{box-sizing:border-box}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('div').forEach(e=>{
+    const t=e.textContent;
+    if((t.includes('Vintage Jerseys')||t.includes('Tennis Ball')||t.includes('Javelin')) && t.length<200){
+      e.style.background='#000';e.style.border='1px solid #2a2a2a';
+      e.style.borderRadius='30px 10px 30px 10px';e.style.overflow='hidden';
+      e.querySelectorAll('*').forEach(c=>{if(c.tagName!=='IMG')c.style.color='#fff'});
+    }
+    if((t.includes('La Liga')||t.includes('Premier League')) && t.includes('vs') && t.length<120){
+      e.style.background='#000';e.style.border='1px solid #2a2a2a';e.style.borderRadius='30px 10px 30px 10px';
+      e.querySelectorAll('*').forEach(c=>c.style.color='#fff');
+    }
+    if(t.includes('BIGGEST SPORTS'))e.style.color='#fff';
+  });
+  document.querySelectorAll('a,button').forEach(e=>{
+    if(e.textContent.includes('WhatsApp')){
+      e.style.display='inline-block';e.style.width='auto';e.style.padding='10px 16px';
+      e.style.fontSize='13px';e.style.margin='10px 0 14px 14px';e.style.borderRadius='25px';
+      e.style.background='#000';e.style.color='#fff';e.style.border='1px solid #2a2a2a';
+    }
+  });
+})();
+          </script>
 </body></html>
