@@ -287,6 +287,24 @@ setTimeout(()=>{
   s.style.opacity='0';
   setTimeout(()=>s.remove(),650);
 },5000);
+</script><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
+<div id="stzOpen" style="position:fixed;inset:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .6s">
+  <div style="font-family:Orbitron,sans-serif;font-size:92px;font-weight:900;letter-spacing:8px;color:#fff;text-shadow:0 0 25px #00e676,0 0 60px #00e676">STZ</div>
+</div>
+<script>
+(function(){
+  function hideS(){
+    document.querySelectorAll('div').forEach(e=>{
+      if(e.id!=='stzOpen' && e.textContent.includes('🔥') && e.textContent.length<20) e.style.display='none';
+    });
+  }
+  hideS(); setInterval(hideS,200);
+  setTimeout(()=>{
+    const s=document.getElementById('stzOpen');
+    s.style.opacity='0';
+    setTimeout(()=>s.remove(),650);
+  },2500);
+})();
 </script>
 </body></html>
 </body></html>
