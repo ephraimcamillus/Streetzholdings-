@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Streetz Matches</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Inter;padding:14px 14px 90px}
+.top{display:flex;gap:10px;align-items:center}.bolt{font-size:24px}.search{flex:1;background:#fff;border-radius:30px;padding:12px 16px}.search input{border:0;outline:0;width:100%;font-size:15px}
+.avatar{background:#f59e0b;color:#000;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.chips{display:flex;gap:8px;margin:18px 0;overflow:auto}.chip{background:#222;color:#ddd;border:0;padding:10px 18px;border-radius:25px;white-space:nowrap}.chip.on{background:#fff;color:#000;font-weight:700}
+h2{text-align:center;font-size:20px;margin:28px 0 8px}.sub{text-align:center;color:#999;font-size:14px;line-height:1.5}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#171717;border-radius:16px;padding:22px 10px;text-align:center;cursor:pointer}.card img{width:58px;height:58px;object-fit:contain}.card p{margin:12px 0 0;font-size:14px}
+h3{font-size:18px;margin:28px 0 12px}.discover{background:#171717;border-radius:16px;padding:16px;color:#ccc;font-size:14px;line-height:1.6}
+.league{background:#111;border-radius:16px;overflow:hidden;margin:14px 0}.league h4{margin:0;padding:12px;background:#171717;color:#22c55e;font-size:13px}
+.match{display:flex;justify-content:space-between;padding:12px;border-top:1px solid #222;font-size:14px}.team{display:flex;gap:8px;align-items:center;margin:5px 0}.team img{width:20px;height:20px}.score{font-weight:800;text-align:right}.live{color:#ef4444;font-size:12px;font-weight:800}.time{color:#888;font-size:12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0d0d0d;display:flex;justify-content:space-around;padding:10px 4px;border-top:1px solid #222}nav a{color:#aaa;text-decoration:none;font-size:12px;text-align:center}nav a.on{color:#000;background:#fff;padding:8px 18px;border-radius:25px;font-weight:800}
+</style></head><body>
+<div class="top"><div class="bolt">⚡</div><div class="search"><input id="q" placeholder="🔍 Search Streetz"></div><div class="avatar">S</div></div>
+<div class="chips"><button class="chip on">For you</button><button class="chip">Popular</button><button class="chip">🇳🇬 Country</button></div>
+<h2>Welcome to your Feed</h2><p class="sub">Star your favourite teams, competitions, and athletes to start seeing content tailored just for you.</p>
+<div class="chips"><button class="chip on">All</button><button class="chip">Teams</button><button class="chip">Competitions</button><button class="chip">Athletes</button></div>
+<div class="cards">
+<div class="card" onclick="loadLeague('soccer/eng.1')"><img src="https://a.espncdn.com/i/leaguelogos/soccer/500/23.png"><p>Premier League</p></div>
+<div class="card" onclick="loadLeague('soccer/uefa.champions')"><img src="https://a.espncdn.com/i/leaguelogos/soccer/500/2.png"><p>UEFA Champions League</p></div>
+<div class="card" onclick="loadLeague('soccer/esp.1')"><div style="font-size:48px">🇪🇸</div><p>La Liga</p></div>
+<div class="card" onclick="loadLeague('basketball/nba')"><div style="font-size:48px">🏀</div><p>NBA</p></div>
+</div>
+<h3>Discover</h3><div class="discover"><b style="color:#fff">Straight to the good stuff 🎯</b><br>Live scores, fixtures and results from football, basketball, tennis, MMA and more, all in one place.</div>
+<h3>Matches Today</h3><div id="list">Loading matches...</div>
+<nav><a href="index.html">⚽<br>Home</a><a href="#">⭐<br>Favourites</a><a class="on" href="matches.html">📰<br>Feed</a><a href="video.html">🎬<br>Videos</a></nav>
+<script>
+const leagues=['soccer/eng.1','soccer/uefa.champions','soccer/esp.1','soccer/ita.1','soccer/ger.1','soccer/fra.1','basketball/nba','tennis/atp','mma/ufc'];
+async function getLeague(ep){let r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+ep+'/scoreboard');return await r.json()}
+function render(j,ep){if(!j.events?.length)return'';let h='<div class="league"><h4>'+(j.leagues?.[0]?.name||ep)+'</h4>';
+j.events.forEach(e=>{let c=e.competitions[0],a=c.competitors[0],b=c.competitors[1],st=e.status.type;
+h+='<div class="match"><div><div class="team"><img src="'+(a.team.logo||'')+'">'+a.team.displayName+'</div><div class="team"><img src="'+(b.team.logo||'')+'">'+b.team.displayName+'</div><div class="'+(st.state=='in'?'live':'time')+'">'+(st.state=='in'?'🔴 LIVE ':'')+st.shortDetail+'</div></div><div class="score"><div>'+(a.score||'-')+'</div><div>'+(b.score||'-')+'</div></div></div>'});
+return h+'</div>'}
+async function loadAll(){list.innerHTML='Loading matches...';let h='';for(let ep of leagues){try{h+=render(await getLeague(ep),ep)}catch(e){}}list.innerHTML=h||'No matches today.'}
+async function loadLeague(ep){list.innerHTML='Loading...';try{list.innerHTML=render(await getLeague(ep),ep)||'No matches today.';window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}catch(e){list.innerHTML='Could not load.'}}
+q.oninput=()=>{let v=q.value.toLowerCase();document.querySelectorAll('.match').forEach(m=>m.style.display=m.textContent.toLowerCase().includes(v)?'flex':'none')};
+loadAll();setInterval(loadAll,60000);
+</script></body></html>
