@@ -9,6 +9,7 @@ body{background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;margin:0;padding
 h1{color:#f5c518;text-align:center;margin-bottom:4px}
 .sub{text-align:center;color:#aaa;margin-top:0}
 #search{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;border:1px solid #444;background:#1a1a1a;color:#fff;font-size:16px;margin:10px 0}
+#count{text-align:center;color:#f5c518;font-weight:bold}
 .card{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:16px;margin:14px 0;cursor:pointer}
 .top{display:flex;gap:14px;align-items:center}
 .pic{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #f5c518;flex-shrink:0;background:#333}
@@ -22,32 +23,58 @@ h1{color:#f5c518;text-align:center;margin-bottom:4px}
 <h1>DO YOU KNOW?</h1>
 <p class="sub">Remarkable football facts. Tap any card to read the full story.</p>
 <input id="search" type="text" placeholder="Search player, country or record...">
+<p id="count"></p>
 <div id="list"></div>
+<script src="facts1.js"></script>
+<script src="facts2.js"></script>
 <script>
-const facts=[
-["Pele is the only player to win the World Cup three times","LEGEND","Pele_by_John_Mathew_Smith.jpg","Pele won the World Cup with Brazil in 1958, 1962 and 1970. He was only 17 years old when he won his first title in Sweden, and he scored twice in the final against the host nation. Twelve years later in Mexico, he was part of a Brazil team that many people still regard as the greatest international side of all time. No other player in history has won the tournament three times."],
-["Lionel Messi finally won the World Cup in 2022","LEGEND","Lionel_Messi_WC2022.jpg","Messi played in five World Cups between 2006 and 2022. For many years, critics argued that he could not be considered the greatest player of all time without winning the tournament. In Qatar, at the age of 35, he led Argentina to victory and scored twice in a remarkable final against France. Argentina won on penalties, and Messi was named the best player of the tournament."],
-["Cristiano Ronaldo has scored more international goals than anyone else","RECORD","Cristiano_Ronaldo_2018.jpg","Ronaldo has scored well over 130 goals for Portugal, more than any other male player in international football. He has played in five World Cups and won the European Championship in 2016. Although he has never scored in the knockout stage of the World Cup, his consistency at the highest level for more than twenty years is extraordinary."],
-["Diego Maradona scored the Goal of the Century in 1986","LEGEND","Maradona-Mundial_86_con_la_copa.JPG","In the 1986 World Cup quarter-final against England, Maradona scored two of the most famous goals in football history within four minutes. The first was the controversial Hand of God goal. The second was a magnificent solo run from inside his own half, beating five England players before scoring. It was later voted the greatest World Cup goal of all time."],
-["Kylian Mbappe scored a hat-trick in the 2022 World Cup final","RECORD","Kylian_Mbappe_2018.jpg","Mbappe scored three goals for France against Argentina in the 2022 final, including two goals in less than two minutes late in the match. He was the first player to score a hat-trick in a World Cup final since Geoff Hurst in 1966. Despite his performance, France lost on penalties. He finished the tournament as the top scorer with eight goals."],
-["Miroslav Klose is the highest scorer in World Cup history","RECORD","Miroslav_Klose_2014.jpg","Klose scored 16 World Cup goals for Germany across four tournaments between 2002 and 2014. He broke Ronaldo Nazario's record during Germany's famous 7-1 victory over Brazil in the 2014 semi-final. He retired after winning the World Cup in Brazil that year."],
-["Rashidi Yekini scored Nigeria's first World Cup goal","SUPER EAGLES","Rashidi_Yekini.jpg","Nigeria played at the World Cup for the first time in 1994 in the United States. Yekini scored the country's first goal in the tournament during a 3-0 victory over Bulgaria. His celebration, holding the net and crying with joy, became one of the most iconic images in Nigerian football history."],
-["Jay-Jay Okocha was so good that fans named him twice","LEGEND","Jay-Jay_Okocha.jpg","Okocha was famous for his skill, balance and creativity. Supporters sang that he was so good they had named him twice. He represented Nigeria at three World Cups and won Olympic gold in 1996. Ronaldinho, who played with him at Paris Saint-Germain, said that he learnt a great deal from watching Okocha in training."],
-["Nwankwo Kanu inspired Nigeria to Olympic gold in 1996","SUPER EAGLES","Nwankwo_Kanu.jpg","Nigeria were losing 3-1 to Brazil in the semi-final of the 1996 Olympics with only minutes remaining. Kanu scored twice, including a golden goal in extra time, to complete an astonishing comeback. Nigeria then beat Argentina in the final to become the first African country to win Olympic football gold."],
-["Roger Milla starred at the World Cup at the age of 38","AFRICA","Roger_Milla_1990.jpg","Milla had retired from international football before Cameroon persuaded him to return for the 1990 World Cup in Italy. He scored four goals and celebrated by dancing beside the corner flag. Cameroon became the first African team to reach the World Cup quarter-finals. Four years later, at the age of 42, Milla became the oldest scorer in World Cup history."],
-["Zinedine Zidane was sent off in his final match","LEGEND","Zinedine_Zidane_2006.jpg","Zidane captained France in the 2006 World Cup final against Italy and scored the opening goal with a penalty. In extra time, after an exchange with Marco Materazzi, he headbutted the Italian defender in the chest and was sent off. France lost on penalties, and the image of Zidane walking past the trophy became one of the most famous in sport."],
-["Ronaldo Nazario won the 2002 World Cup after serious injuries","LEGEND","Ronaldo_Nazario_2002.jpg","Ronaldo suffered two serious knee injuries that threatened his career. Many people doubted whether he would ever return to his best. At the 2002 World Cup, he scored eight goals, including both goals in the final against Germany. It remains one of the greatest comebacks in football history."],
-["Erling Haaland broke the Premier League scoring record","RECORD","Erling_Haaland_2023.jpg","Haaland scored 36 Premier League goals in the 2022-23 season, his first season in England with Manchester City. He broke the previous record of 34 goals in a 38-match season. City won the Premier League, the FA Cup and the Champions League that season, completing a historic treble."],
-["Mohamed Salah scored the fastest Champions League hat-trick","RECORD","Mohamed_Salah_2018.jpg","Salah scored three goals in six minutes and twelve seconds for Liverpool against Rangers in October 2022. It was the fastest hat-trick in Champions League history. He came on as a substitute and transformed a close match into a 7-1 victory."],
-["Marta is the highest scorer in World Cup history","WOMEN'S FOOTBALL","Marta_Vieira_da_Silva_2016.jpg","Marta scored 17 goals for Brazil across six Women's World Cups, more than any other player, male or female, in World Cup history. She was named the best women's player in the world six times. Although Brazil never won the tournament during her career, she transformed the visibility of women's football in her country."],
-["Son Heung-min is Asia's most successful Premier League player","ASIA","Son_Heung-min_2019.jpg","Son joined Tottenham Hotspur in 2015 and became one of the most consistent forwards in England. In the 2021-22 season, he scored 23 league goals and shared the Golden Boot, becoming the first Asian player to win it. He is also the captain of South Korea and one of the most popular footballers in Asia."],
-["Alphonso Davies scored Canada's first World Cup goal","NORTH AMERICA","Alphonso_Davies_2021.jpg","Davies was born in a refugee camp in Ghana to Liberian parents and grew up in Canada. At Bayern Munich, he became known as one of the fastest players in world football. At the 2022 World Cup, he scored after only 68 seconds against Croatia, which was Canada's first ever goal at a men's World Cup."],
-["Luka Modric won the Ballon d'Or in the Messi and Ronaldo era","LEGEND","Luka_Modric_2018.jpg","In 2018, Modric ended ten years of dominance by Messi and Ronaldo by winning the Ballon d'Or. He captained Croatia to the World Cup final and won the Champions League with Real Madrid in the same year. His control, passing and intelligence in midfield made him one of the finest midfielders of his generation."],
-["Megan Rapinoe won two World Cups with the United States","WOMEN'S FOOTBALL","Megan_Rapinoe_2019.jpg","Rapinoe won the Women's World Cup in 2015 and 2019. In 2019, she won both the Golden Boot as top scorer and the Golden Ball as the best player. She also became a prominent voice in the campaign for equal pay for the United States women's national team."],
-["Robert Lewandowski scored five goals in nine minutes","RECORD","Robert_Lewandowski_2015.jpg","Playing for Bayern Munich against Wolfsburg in September 2015, Lewandowski came on as a substitute at half-time with his team losing 1-0. He then scored five goals in less than nine minutes. It is one of the most remarkable individual performances in the history of the Bundesliga."],
-["Kevin De Bruyne is one of the finest passers of his generation","PLAYMAKER","Kevin_De_Bruyne_2021.jpg","De Bruyne joined Manchester City in 2015 and became the creative centre of Pep Guardiola's team. He has provided more than 100 Premier League assists and helped City win the treble in 2023. His ability to see and execute passes that other players cannot attempt sets him apart."],
-["Neymar is Brazil's highest male international scorer","LEGEND","Neymar_2018.jpg","Neymar overtook Pele's official total to become the highest scorer for the Brazil men's national team. He won Olympic gold in 2016, scoring the winning penalty in the final against Germany. Injuries prevented him from leading Brazil to a World Cup title, but his skill made him one of the most recognisable players in the world."],
-["Jude Bellingham became a Real Madrid star at 20","RISING STAR","Jude_Bellingham_2023.jpg","Bellingham joined Real Madrid in 2023 and scored in each of his first four league matches. He helped Madrid win La Liga and the Champions League in his first season. His strength, intelligence and maturity led many people to describe him as a future captain of England."],
-["Lamine Yamal starred at Euro 2024 at the age of 16","RISING STAR","Lamine_Yamal_2024.jpg","Yamal became the youngest player and youngest scorer in European Championship history during Euro 2024. He scored a magnificent goal in the semi-final against France, one day before his seventeenth birthday. Spain went on to win the tournament, and Yamal was named the best young player."],
-["Johan Cruyff changed how football is played","LEGEND","Johan_Cruyff_1974.jpg","Cruyff was the central figure of Total Football with Ajax and the Netherlands in the 1970s. His famous Cruyff Turn deceived defenders by pretending to pass before dragging the ball behind his standing leg. As a coach at Barcelona, he built the philosophy that later produced the great teams of Guardiola, Xavi, Iniesta and Messi."],
-["Franz Beckenbauer won the World Cup as a player and a coach","LEGEND","Franz_Beckenbauer_1974.jpg","Beckenbauer captained West Germany to World Cup victory in 1974 and then coached the country to victory again in 1990. Known as Der Kaiser, he transformed the role of the sweeper by stepping into midfield and starting attacks. He is one of only three men to win the World Cup as both a
+const facts=window.FACTS||[];
+facts.sort(function(){return Math.random()-0.5;});
+document.getElementById("count").textContent=facts.length+" facts";
+const list=document.getElementById("list");
+function render(q){
+list.innerHTML="";
+facts.forEach(function(f){
+if(q && (f[0]+" "+f[1]+" "+f[3]).toLowerCase().indexOf(q)===-1){return;}
+const card=document.createElement("div");
+card.className="card";
+const top=document.createElement("div");
+top.className="top";
+const img=document.createElement("img");
+img.className="pic";
+img.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+f[2]+"?width=200";
+img.alt=f[0];
+img.onerror=function(){img.style.display="none";};
+const box=document.createElement("div");
+const cat=document.createElement("div");
+cat.className="cat";
+cat.textContent=f[1];
+const title=document.createElement("div");
+title.className="title";
+title.textContent=f[0];
+box.appendChild(cat);
+box.appendChild(title);
+top.appendChild(img);
+top.appendChild(box);
+const story=document.createElement("p");
+story.className="story";
+story.textContent=f[3];
+const tap=document.createElement("div");
+tap.className="tap";
+tap.textContent="Tap to read the full story";
+card.appendChild(top);
+card.appendChild(story);
+card.appendChild(tap);
+card.onclick=function(){
+story.style.display=story.style.display==="block"?"none":"block";
+};
+list.appendChild(card);
+});
+}
+render("");
+document.getElementById("search").oninput=function(){
+render(this.value.toLowerCase());
+};
+</script>
+</body>
+</html>
