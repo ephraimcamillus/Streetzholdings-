@@ -278,5 +278,15 @@ a{box-sizing:border-box}
   }
   clean(); setInterval(clean,500);
 })();
-          </script>
+          </script><div id="splash" style="position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .6s">
+  <img src="IMG-20261218-WA1508.jpg" style="width:100%;height:100%;object-fit:contain">
+</div>
+<script>
+setTimeout(()=>{
+  const s=document.getElementById('splash');
+  s.style.opacity='0';
+  setTimeout(()=>s.remove(),650);
+},5000);
+</script>
+</body></html>
 </body></html>
