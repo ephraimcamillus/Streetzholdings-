@@ -75,6 +75,73 @@ render("");
 document.getElementById("search").oninput=function(){
 render(this.value.toLowerCase());
 };
-</script>
+</script><div id="streetz-app" style="max-width:700px;margin:30px auto;padding:20px;font-family:Arial;color:#fff;background:#111;border-radius:16px">
+  <h2>🔥 Hot Takes</h2>
+  <div id="authBox">
+    <input id="email" type="email" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0">
+    <input id="password" type="password" placeholder="Password" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0">
+    <button onclick="signUp()" style="padding:12px 18px;border:0;border-radius:8px">Sign Up</button>
+    <button onclick="login()" style="padding:12px 18px;border:0;border-radius:8px">Login</button>
+    <button onclick="googleLogin()" style="padding:12px 18px;border:0;border-radius:8px">Continue with Google</button>
+  </div>
+  <div id="userBox" style="display:none">
+    <p id="who"></p>
+    <textarea id="takeText" placeholder="Drop your hot take..." style="width:100%;padding:12px;border-radius:8px;border:0"></textarea>
+    <button onclick="postTake()" style="padding:12px 18px;border:0;border-radius:8px;margin-top:8px">Post Take</button>
+    <button onclick="logout()" style="padding:12px 18px;border:0;border-radius:8px">Logout</button>
+  </div>
+  <div id="takes" style="margin-top:20px"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDAA68hJtsLMgNxThLVPuzUH2-CI5nz2_s",
+  authDomain: "streetz-entertainment.firebaseapp.com",
+  projectId: "streetz-entertainment",
+  storageBucket: "streetz-entertainment.firebasestorage.app",
+  messagingSenderId: "647876181566",
+  appId: "1:647876181566:web:a2c308a53ea35b4d5f9b6f",
+  measurementId: "G-JZWH1H94CS"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+let currentUser = null;
+
+auth.onAuthStateChanged(user => {
+  currentUser = user;
+  document.getElementById('authBox').style.display = user ? 'none' : 'block';
+  document.getElementById('userBox').style.display = user ? 'block' : 'none';
+  if(user) document.getElementById('who').innerText = 'Logged in as ' + (user.displayName || user.email);
+});
+
+function signUp(){ auth.createUserWithEmailAndPassword(email.value, password.value).catch(e=>alert(e.message)); }
+function login(){ auth.signInWithEmailAndPassword(email.value, password.value).catch(e=>alert(e.message)); }
+function googleLogin(){ auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert(e.message)); }
+function logout(){ auth.signOut(); }
+
+function postTake(){
+  const text = document.getElementById('takeText').value.trim();
+  if(!text) return alert('Write something first');
+  db.collection('takes').add({
+    text: text,
+    uid: currentUser.uid,
+    name: currentUser.displayName || currentUser.email,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(()=> document.getElementById('takeText').value='').catch(e=>alert(e.message));
+}
+
+db.collection('takes').orderBy('createdAt','desc').onSnapshot(snap=>{
+  let html='';
+  snap.forEach(doc=>{
+    const t=doc.data();
+    html += `<div style="background:#222;padding:14px;border-radius:12px;margin:10px 0"><b>${t.name||'Anonymous'}</b><p>${t.text}</p></div>`;
+  });
+  document.getElementById('takes').innerHTML = html || '<p>No takes yet. Be first.</p>';
+});
+  </script>
 </body>
 </html>
