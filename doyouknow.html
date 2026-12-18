@@ -8,6 +8,7 @@
 body{background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;margin:0;padding:20px}
 h1{color:#f5c518;text-align:center;margin-bottom:4px}
 .sub{text-align:center;color:#aaa;margin-top:0}
+#search{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;border:1px solid #444;background:#1a1a1a;color:#fff;font-size:16px;margin:10px 0}
 .card{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:16px;margin:14px 0;cursor:pointer}
 .top{display:flex;gap:14px;align-items:center}
 .pic{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #f5c518;flex-shrink:0;background:#333}
@@ -20,6 +21,7 @@ h1{color:#f5c518;text-align:center;margin-bottom:4px}
 <body>
 <h1>DO YOU KNOW?</h1>
 <p class="sub">Remarkable football facts. Tap any card to read the full story.</p>
+<input id="search" type="text" placeholder="Search player, country or record...">
 <div id="list"></div>
 <script>
 const facts=[
@@ -46,45 +48,6 @@ const facts=[
 ["Kevin De Bruyne is one of the finest passers of his generation","PLAYMAKER","Kevin_De_Bruyne_2021.jpg","De Bruyne joined Manchester City in 2015 and became the creative centre of Pep Guardiola's team. He has provided more than 100 Premier League assists and helped City win the treble in 2023. His ability to see and execute passes that other players cannot attempt sets him apart."],
 ["Neymar is Brazil's highest male international scorer","LEGEND","Neymar_2018.jpg","Neymar overtook Pele's official total to become the highest scorer for the Brazil men's national team. He won Olympic gold in 2016, scoring the winning penalty in the final against Germany. Injuries prevented him from leading Brazil to a World Cup title, but his skill made him one of the most recognisable players in the world."],
 ["Jude Bellingham became a Real Madrid star at 20","RISING STAR","Jude_Bellingham_2023.jpg","Bellingham joined Real Madrid in 2023 and scored in each of his first four league matches. He helped Madrid win La Liga and the Champions League in his first season. His strength, intelligence and maturity led many people to describe him as a future captain of England."],
-["Lamine Yamal starred at Euro 2024 at the age of 16","RISING STAR","Lamine_Yamal_2024.jpg","Yamal became the youngest player and youngest scorer in European Championship history during Euro 2024. He scored a magnificent goal in the semi-final against France, one day before his seventeenth birthday. Spain went on to win the tournament, and Yamal was named the best young player."]
-];
-facts.sort(function(){return Math.random()-0.5;});
-const list=document.getElementById("list");
-facts.forEach(function(f){
-const card=document.createElement("div");
-card.className="card";
-const top=document.createElement("div");
-top.className="top";
-const img=document.createElement("img");
-img.className="pic";
-img.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+f[2]+"?width=200";
-img.alt=f[0];
-img.onerror=function(){img.style.display="none";};
-const box=document.createElement("div");
-const cat=document.createElement("div");
-cat.className="cat";
-cat.textContent=f[1];
-const title=document.createElement("div");
-title.className="title";
-title.textContent=f[0];
-box.appendChild(cat);
-box.appendChild(title);
-top.appendChild(img);
-top.appendChild(box);
-const story=document.createElement("p");
-story.className="story";
-story.textContent=f[3];
-const tap=document.createElement("div");
-tap.className="tap";
-tap.textContent="Tap to read the full story";
-card.appendChild(top);
-card.appendChild(story);
-card.appendChild(tap);
-card.onclick=function(){
-story.style.display=story.style.display==="block"?"none":"block";
-};
-list.appendChild(card);
-});
-</script>
-</body>
-</html>
+["Lamine Yamal starred at Euro 2024 at the age of 16","RISING STAR","Lamine_Yamal_2024.jpg","Yamal became the youngest player and youngest scorer in European Championship history during Euro 2024. He scored a magnificent goal in the semi-final against France, one day before his seventeenth birthday. Spain went on to win the tournament, and Yamal was named the best young player."],
+["Johan Cruyff changed how football is played","LEGEND","Johan_Cruyff_1974.jpg","Cruyff was the central figure of Total Football with Ajax and the Netherlands in the 1970s. His famous Cruyff Turn deceived defenders by pretending to pass before dragging the ball behind his standing leg. As a coach at Barcelona, he built the philosophy that later produced the great teams of Guardiola, Xavi, Iniesta and Messi."],
+["Franz Beckenbauer won the World Cup as a player and a coach","LEGEND","Franz_Beckenbauer_1974.jpg","Beckenbauer captained West Germany to World Cup victory in 1974 and then coached the country to victory again in 1990. Known as Der Kaiser, he transformed the role of the sweeper by stepping into midfield and starting attacks. He is one of only three men to win the World Cup as both a
