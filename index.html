@@ -218,5 +218,28 @@ a{box-sizing:border-box}
     }
   });
 })();
+          </script><script>
+(function(){
+  document.querySelectorAll('div').forEach(e=>{
+    if(e.textContent.includes('Chat for price') && e.textContent.includes('Order on') && e.textContent.length<150){
+      e.style.setProperty('background','#000','important');
+      e.style.border='1px solid #2a2a2a';e.style.borderRadius='30px 10px 30px 10px';e.style.overflow='hidden';
+      e.querySelectorAll('*').forEach(c=>{if(c.tagName!=='IMG')c.style.setProperty('color','#fff','important')});
+    }
+  });
+  document.querySelectorAll('a,button').forEach(e=>{
+    if(e.textContent.includes('Order on')){
+      e.textContent='Order on WhatsApp →';
+      e.style.setProperty('display','inline-block','important');
+      e.style.setProperty('width','fit-content','important');
+      e.style.setProperty('height','auto','important');
+      e.style.setProperty('padding','9px 14px','important');
+      e.style.setProperty('font-size','12px','important');
+      e.style.setProperty('white-space','nowrap','important');
+      e.style.setProperty('line-height','1.2','important');
+      e.style.margin='8px 0 14px 14px';
+    }
+  });
+})();
           </script>
 </body></html>
