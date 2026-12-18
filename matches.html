@@ -173,4 +173,44 @@ function render(){
 document.body.insertBefore(document.getElementById('shMatches'),document.body.children[1]||null);
 render();
 })();
+  </script><script>
+(function(){
+const today=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+window.fetchLeague=async function(ep){
+ const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${ep}/scoreboard?dates=${today()}`);
+ const j=await r.json(); let ev=j.events||[];
+ ev=ev.filter(e=>new Date(e.date).toDateString()===new Date().toDateString());
+ if(!ev.length)return '';
+ return `<div class="league"><h3>${j.leagues?.[0]?.name||ep}</h3>`+ev.map(e=>{
+  const c=e.competitions[0],h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away');
+  const state=e.status.type.state, live=state==='in', done=state==='post';
+  const right=live||done?`${h.score} - ${a.score}`:new Date(e.date).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const label=live?`LIVE ${e.status.displayClock||''}`:done?'Full time':'Today';
+  return `<div class="match" data-league="${ep}" data-id="${e.id}"><div class="team"><img src="${h.team.logo||''}">${h.team.displayName}</div><div class="team"><img src="${a.team.logo||''}">${a.team.displayName}</div><div style="text-align:right;font-weight:900">${right}<br><small>${label}</small></div></div>`;
+ }).join('')+'</div>';
+};
+document.addEventListener('click',async function(ev){
+ const m=ev.target.closest('.match'); if(!m)return;
+ ev.stopImmediatePropagation(); ev.preventDefault();
+ const modal=document.getElementById('modal'); modal.style.display='block';
+ modal.innerHTML='<button class="close" onclick="modal.style.display=\'none\'">← Back</button><p>Loading full statistics...</p>';
+ try{
+  const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${m.dataset.league}/summary?event=${m.dataset.id}`);
+  const j=await r.json(); let html='<button class="close" onclick="modal.style.display=\'none\'">← Back</button>';
+  const comp=j.header?.competitions?.[0];
+  if(comp)html+=`<h2>${comp.competitors.map(c=>c.team.displayName).join(' vs ')}</h2><p>${comp.status?.type?.detail||''} • ${j.gameInfo?.venue?.fullName||'Venue to be confirmed'}</p>`;
+  const teams=j.boxscore?.teams||[];
+  if(teams.length&&teams[0].statistics?.length){
+    html+='<h3>Team Statistics</h3>';
+    teams[0].statistics.forEach((s,i)=>{html+=`<div class="stat"><span>${s.displayValue}</span><b>${s.label||s.name}</b><span>${teams[1]?.statistics?.[i]?.displayValue||'-'}</span></div>`});
+  }else html+='<p>Detailed team statistics will appear when the match starts.</p>';
+  const h2h=j.headToHeadGames||[];
+  if(h2h.length){html+='<h3>Head-to-Head</h3>';h2h.forEach(g=>{html+=`<p>${g.gameDate?new Date(g.gameDate).toLocaleDateString('en-GB'):''} • ${g.homeTeam?.displayName||''} ${g.homeTeamScore??''} - ${g.awayTeamScore??''} ${g.awayTeam?.displayName||''}</p>`})}
+  (j.leaders||[]).forEach(l=>{html+=`<h3>${l.team?.displayName||''} Key Players</h3>`;(l.leaders||[]).forEach(x=>{const p=x.leaders?.[0];if(p)html+=`<p><b>${x.displayName}:</b> ${p.athlete?.displayName||''} (${p.displayValue||''})</p>`})});
+  (j.rosters||[]).forEach(rst=>{html+=`<h3>${rst.team?.displayName||''} Line-up</h3>`;(rst.roster||[]).forEach(p=>{const rating=(p.stats||[]).find(s=>/rating/i.test(s.name||s.label||''));html+=`<p>${p.athlete?.displayName||''} ${p.position?.abbreviation?'• '+p.position.abbreviation:''} ${rating?'• Rating: '+rating.displayValue:''}</p>`})});
+  modal.innerHTML=html;
+ }catch(e){modal.innerHTML='<button class="close" onclick="modal.style.display=\'none\'">← Back</button><p>Statistics could not be loaded. Please check your connection.</p>'}
+},true);
+if(window.loadAll)loadAll();
+})();
   </script>
