@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DO YOU KNOW? - STREETZ</title>
+<style>
+body{margin:0;font-family:Arial;background:#052e21;color:#fff}
+header{text-align:center;padding:25px 15px;background:#031f16;position:sticky;top:0;z-index:5}
+a{color:#fbbf24;text-decoration:none;font-weight:bold}
+h1{color:#fbbf24;margin:10px 0}
+.card{background:#0a3d2b;border-radius:18px;overflow:hidden;margin:18px auto;max-width:650px}
+.card img{width:100%;height:320px;object-fit:cover;object-position:top;display:block;background:#031f16}
+.card div{padding:18px}
+.tag{color:#4ade80;font-weight:bold;font-size:13px}
+p{line-height:1.6;color:#d1fae5}
+</style></head><body>
+<header><a href="index.html">← Back Home</a><h1>💡 DO YOU KNOW?</h1><p>200 Players • Records • Epic Moments</p></header>
+<div id="list"><p style="text-align:center;padding:20px">Loading players...</p></div>
+
+<script>
+const special={
+"Didier Drogba":"Do you know Drogba scored the late equaliser AND winning penalty for Chelsea in the 2012 Champions League final?",
+"Lionel Messi":"Do you know Messi scored 91 goals in 2012, and has played more World Cup matches than anybody in history?",
+"Cristiano Ronaldo":"Do you know Ronaldo is the highest goalscorer in football history with over 900 official goals?",
+"Lamine Yamal":"Do you know Yamal became the youngest goalscorer in European Championship history at 16?",
+"Just Fontaine":"Do you know Fontaine scored 13 goals in ONE World Cup in 1958?",
+"Roger Milla":"Do you know Roger Milla is the oldest World Cup goalscorer at 42 years old?",
+"Miroslav Klose":"Do you know Klose is the highest World Cup goalscorer ever with 16 goals?",
+"George Weah":"Do you know George Weah is the only African Ballon d'Or winner, and later became President of Liberia?"
+};
+
+const players=`Lionel Messi,Cristiano Ronaldo,Lamine Yamal,Didier Drogba,Neymar,Kylian Mbappé,Erling Haaland,Mohamed Salah,Kevin De Bruyne,Harry Kane,Son Heung-min,Bukayo Saka,Phil Foden,Jude Bellingham,Vinícius Júnior,Rodri,Bernardo Silva,Bruno Fernandes,Marcus Rashford,Declan Rice,William Saliba,Virgil van Dijk,Alisson Becker,Ederson,Trent Alexander-Arnold,Andrew Robertson,Rúben Dias,John Stones,Kyle Walker,Antonio Rüdiger,Thibaut Courtois,Manuel Neuer,Marc-André ter Stegen,Jan Oblak,Gianluigi Donnarumma,André Onana,David de Gea,Hugo Lloris,Keylor Navas,Iker Casillas,Gianluigi Buffon,Petr Čech,Lev Yashin,Oliver Kahn,Peter Schmeichel,Edwin van der Sar,Dida,Víctor Valdés,Pepe Reina,Samir Handanović,Wojciech Szczęsny,Emiliano Martínez,Jordan Pickford,Aaron Ramsdale,Nick Pope,Bernd Leno,Robert Sánchez,David Raya,Guglielmo Vicario,Just Fontaine,Roger Milla,Miroslav Klose,George Weah,Ronaldo Nazário,Ronaldinho,Zinedine Zidane,Thierry Henry,Samuel Eto'o,Wayne Rooney,Frank Lampard,Steven Gerrard,Paul Scholes,Ryan Giggs,David Beckham,Alan Shearer,Eric Cantona,Dennis Bergkamp,Patrick Vieira,Roy Keane,Claude Makélélé,Xavi Hernández,Andrés Iniesta,Sergio Busquets,Carles Puyol,Gerard Piqué,Sergio Ramos,Marcelo Vieira,Dani Alves,Cafu,Roberto Carlos,Paolo Maldini,Alessandro Nesta,Fabio Cannavaro,Andrea Pirlo,Francesco Totti,Alessandro Del Piero,Roberto Baggio,Filippo Inzaghi,Marco van Basten,Ruud Gullit,Frank Rijkaard,Johan Cruyff,George Best,Bobby Charlton,Kenny Dalglish,Ian Rush,John Barnes,Paul Gascoigne,Gary Lineker,Michael Owen,Robbie Fowler,Andy Cole,Dwight Yorke,Ole Gunnar Solskjær,Ruud van Nistelrooy,Robin van Persie,Arjen Robben,Wesley Sneijder,Rafael van der Vaart,Clarence Seedorf,Edgar Davids,Patrick Kluivert,Dennis Wise,Didier Deschamps,Laurent Blanc,Marcel Desailly,Lilian Thuram,Bixente Lizarazu,Robert Pirès,Sylvain Wiltord,Nicolas Anelka,David Trezeguet,Karim Benzema,Antoine Griezmann,Paul Pogba,N'Golo Kanté,Olivier Giroud,Raphaël Varane,Dayot Upamecano,Theo Hernández,Achraf Hakimi,Alphonso Davies,Andrew Ayew,Jordan Ayew,Thomas Partey,Mohammed Kudus,Victor Osimhen,Ademola Lookman,Alex Iwobi,Wilfred Ndidi,Kelechi Iheanacho,Samuel Chukwueze,Taiwo Awoniyi,Victor Boniface,Terem Moffi,Paul Onuachu,Cyriel Dessers,Leon Balogun,William Troost-Ekong,Calvin Bassey,Ola Aina,Zaidu Sanusi,Bright Osayi-Samuel,Frank Onyeka,Raphael Onyedika,Alhassan Yusuf,Joe Aribo,Ahmed Musa,Kelechi Nwakali,Nwankwo Kanu,Jay-Jay Okocha,Daniel Amokachi,Rashidi Yekini,Segun Odegbami,Finidi George,Emmanuel Amuneke,Sunday Oliseh,Taribo West,Celestine Babayaro,Joseph Yobo,Vincent Enyeama,John Obi Mikel,Obafemi Martins,Yakubu Aiyegbeni,Odion Ighalo,Emmanuel Emenike,Victor Moses,Shola Ameobi,Peter Odemwingie,Stephen Keshi,Rabiu Afolabi,Sadio Mané,Riyad Mahrez,Ismaël Bennacer,Sofyan Amrabat,Hakim Ziyech,Youssef En-Nesyri,Serhou Guirassy,Tristan Dingomé,André-Frank Zambo Anguissa,Vincent Aboubakar,Karl Toko Ekambi,Eric Maxim Choupo-Moting,André Onana,Ismaila Sarr,Nicolas Jackson,Pape Matar Sarr,Idrissa Gueye,Édouard Mendy,Kalidou Koulibaly,Abdou Diallo,Cheikhou Kouyaté`.split(",");
+
+let list=document.getElementById("list");
+list.innerHTML="";
+
+async function loadPlayer(name){
+ let img="",text=special[name]||"";
+ try{
+  let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(name));
+  let d=await r.json();
+  if(d.thumbnail) img=d.thumbnail.source;
+  if(!text) text="Do you know? "+d.extract;
+ }catch(e){}
+ if(!img) img="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900";
+ let div=document.createElement("div");
+ div.className="card";
+ div.innerHTML='<img loading="lazy" src="'+img+'"><div><div class="tag">💡 DO YOU KNOW?</div><h2>'+name+'</h2><p>'+text+'</p></div>';
+ list.appendChild(div);
+}
+
+(async function(){
+ for(let i=0;i<players.length;i++){
+  await loadPlayer(players[i].trim());
+ }
+})();
+</script>
+</body></html>
