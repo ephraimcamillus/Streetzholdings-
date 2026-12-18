@@ -57,4 +57,82 @@ loadAll();setInterval(loadAll,60000);
     };
   });
 })();
+</script><style>
+.match{cursor:pointer}.card{cursor:pointer}
+#modal{display:none;position:fixed;inset:0;background:#050505;z-index:99;overflow:auto;padding:16px 16px 90px}
+#modal .close{background:#fff;color:#000;border:0;padding:10px 18px;border-radius:25px;font-weight:800;margin-bottom:16px}
+.stat{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #222;font-size:14px}.stat b{min-width:45px;text-align:center}
+</style>
+<div id="modal"></div>
+<script>
+(function(){
+  const leagues=['soccer/eng.1','soccer/uefa.champions','soccer/esp.1','soccer/ita.1','soccer/ger.1','soccer/fra.1','basketball/nba','tennis/atp','mma/ufc'];
+  function matchHTML(e,ep){
+    const c=e.competitions[0],a=c.competitors[0],b=c.competitors[1],st=e.status.type;
+    return '<div class="match" data-ep="'+ep+'" data-id="'+e.id+'"><div><div class="team"><img src="'+(a.team?.logo||a.athlete?.headshot?.href||'')+'">'+(a.team?.displayName||a.athlete?.displayName||'TBD')+'</div><div class="team"><img src="'+(b.team?.logo||b.athlete?.headshot?.href||'')+'">'+(b.team?.displayName||b.athlete?.displayName||'TBD')+'</div><div class="'+(st.state=='in'?'live':'time')+'">'+(st.state=='in'?'🔴 LIVE ':'')+st.shortDetail+' • Tap for stats ›</div></div><div class="score"><div>'+(a.score||'-')+'</div><div>'+(b.score||'-')+'</div></div></div>';
+  }
+  async function fetchLeague(ep){
+    const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+ep+'/scoreboard');
+    const j=await r.json();
+    if(!j.events?.length) return '';
+    return '<div class="league"><h4>'+(j.leagues?.[0]?.name||ep)+'</h4>'+j.events.map(e=>matchHTML(e,ep)).join('')+'</div>';
+  }
+  window.loadLeague=async function(ep){
+    list.innerHTML='Loading matches...';
+    try{list.innerHTML=await fetchLeague(ep)||'No matches today for this competition.';list.scrollIntoView({behavior:'smooth'})}
+    catch(e){list.innerHTML='Could not load, check network.'}
+  };
+  async function loadAll2(){
+    list.innerHTML='Loading matches...';let h='';
+    for(const ep of leagues){try{h+=await fetchLeague(ep)}catch(e){}}
+    list.innerHTML=h||'No matches today.';
+  }
+  async function loadTeam(id,name){
+    list.innerHTML='Loading '+name+' matches...';
+    try{
+      const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/'+id+'/schedule');
+      const j=await r.json();
+      const ev=(j.events||[]).slice(-10).reverse();
+      list.innerHTML='<div class="league"><h4>'+name+'</h4>'+ev.map(e=>matchHTML(e,'soccer/eng.1')).join('')+'</div>';
+      list.scrollIntoView({behavior:'smooth'});
+    }catch(e){list.innerHTML='Could not load team matches.'}
+  }
+  const cards=document.querySelector('.cards'),original=cards.innerHTML;
+  const team=(id,name)=>'<div class="card" data-team="'+id+'" data-name="'+name+'"><img src="https://a.espncdn.com/i/teamlogos/soccer/500/'+id+'.png"><p>'+name+'</p></div>';
+  const comp=(ep,icon,name)=>'<div class="card" data-comp="'+ep+'"><div style="font-size:48px">'+icon+'</div><p>'+name+'</p></div>';
+  document.querySelectorAll('.chip').forEach(chip=>{
+    chip.onclick=function(){
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));chip.classList.add('on');
+      const t=chip.textContent.trim();
+      if(t==='All'||t==='For you'||t==='Popular'){cards.innerHTML=original;loadAll2()}
+      if(t==='Teams')cards.innerHTML=team(359,'Arsenal')+team(382,'Man City')+team(364,'Liverpool')+team(363,'Chelsea')+team(360,'Man United')+team(86,'Real Madrid')+team(83,'Barcelona')+team(132,'Bayern Munich');
+      if(t==='Competitions')cards.innerHTML=comp('soccer/eng.1','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Premier League')+comp('soccer/uefa.champions','⭐','Champions League')+comp('soccer/esp.1','🇪🇸','La Liga')+comp('soccer/ita.1','🇮🇹','Serie A')+comp('soccer/ger.1','🇩🇪','Bundesliga')+comp('soccer/fra.1','🇫🇷','Ligue 1')+comp('basketball/nba','🏀','NBA')+comp('mma/ufc','🥊','UFC');
+      if(t==='Athletes')cards.innerHTML='<div class="card"><div style="font-size:48px">⚽</div><p>Haaland</p></div><div class="card"><div style="font-size:48px">⚽</div><p>Mbappé</p></div><div class="card"><div style="font-size:48px">⚽</div><p>Salah</p></div><div class="card"><div style="font-size:48px">⚽</div><p>Saka</p></div>';
+      if(t.includes('Country'))loadLeague('soccer/nga.1');
+    };
+  });
+  document.addEventListener('click',async function(e){
+    const tc=e.target.closest('[data-team]');if(tc)return loadTeam(tc.dataset.team,tc.dataset.name);
+    const cc=e.target.closest('[data-comp]');if(cc)return loadLeague(cc.dataset.comp);
+    const m=e.target.closest('.match');if(!m||!m.dataset.id)return;
+    modal.style.display='block';modal.innerHTML='<button class="close" onclick="modal.style.display=\'none\'">← Back</button><p>Loading match...</p>';
+    try{
+      const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+m.dataset.ep+'/summary?event='+m.dataset.id);
+      const j=await r.json(),h=j.header,comp=h.competitions[0],a=comp.competitors[0],b=comp.competitors[1];
+      let stats='';
+      const bs=j.boxscore?.teams;
+      if(bs&&bs[0]?.statistics?.length){
+        stats='<h3>Match Statistics</h3>'+bs[0].statistics.map((s,i)=>'<div class="stat"><b>'+s.displayValue+'</b><span>'+s.label+'</span><b>'+(bs[1].statistics[i]?.displayValue||'-')+'</b></div>').join('');
+      }else stats='<p style="color:#999">Statistics go show when match start. This na upcoming match.</p>';
+      const scorers=(j.keyEvents||[]).filter(x=>x.scoringPlay).map(x=>'<div class="stat"><span>⚽ '+x.text+'</span></div>').join('');
+      modal.innerHTML='<button class="close" onclick="modal.style.display=\'none\'">← Back</button>'
+      +'<p class="time">'+(h.league?.name||'')+' • '+new Date(comp.date).toLocaleString()+'</p>'
+      +'<h2>'+a.team.displayName+' '+(a.score??'-')+' - '+(b.score??'-')+' '+b.team.displayName+'</h2>'
+      +'<p class="'+(comp.status.type.state=='in'?'live':'time')+'">'+comp.status.type.detail+'</p>'
+      +'<p class="time">🏟 '+(j.gameInfo?.venue?.fullName||'Venue TBC')+'</p>'
+      +(scorers?'<h3>Goals</h3>'+scorers:'')+stats;
+    }catch(err){modal.innerHTML='<button class="close" onclick="modal.style.display=\'none\'">← Back</button><p>Match details no load. Try again.</p>'}
+  });
+  loadAll2();
+})();
 </script>
