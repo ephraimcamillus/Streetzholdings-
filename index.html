@@ -265,5 +265,18 @@ a{box-sizing:border-box}
     }
   });
 })();
+          </script><script>
+(function(){
+  function clean(){
+    document.querySelectorAll('.match,div').forEach(e=>{
+      if(e.textContent.includes('Scheduled') && e.textContent.length<160){
+        e.querySelectorAll('*').forEach(c=>{
+          if(c.children.length===0 && c.textContent.trim()==='0') c.style.display='none';
+        });
+      }
+    });
+  }
+  clean(); setInterval(clean,500);
+})();
           </script>
 </body></html>
